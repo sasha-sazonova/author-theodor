@@ -1,0 +1,67 @@
+# PROCEDURES.md — Примеры вызовов субагентов
+
+> Все пути относительно workspace агента. WS = корень workspace (например, `~/.openclaw-autoclaw/agents/agent-theodor-author/workspace`).
+
+## Генератор (Этап 0b)
+```
+WS="${WS}"
+sessions_spawn({
+  "runtime": "subagent", "mode": "run", "runTimeoutSeconds": 300,
+  "task": "Прочитай ${WS}/craft/GENERATOR_AGENT.md.\nПрочитай brief: ${WS}/projects/<book>/brief.md\nСгенерируй синопсисы 1-20.\nСохрани: ${WS}/projects/<book>/synopses/batch-01.md"
+})
+```
+Повторить для batch-02..batch-05 (запускать ПАРАЛЛЕЛЬНО).
+
+## Критик (Этап 0d)
+```
+WS="${WS}"
+sessions_spawn({
+  "runtime": "subagent", "mode": "run", "runTimeoutSeconds": 300,
+  "task": "Прочитай ${WS}/craft/CRITIC_AGENT.md.\nРежим: scorecard\nПрочитай шаблон: ${WS}/craft/templates/story-scorecard.md\nОцени: ${WS}/projects/<book>/synopses/filtered.md\nСохрани: ${WS}/projects/<book>/scorecard.md"
+})
+```
+
+## Миростроитель (Этап 1b, фэнтези/sci-fi)
+```
+WS="${WS}"
+sessions_spawn({
+  "runtime": "subagent", "mode": "run", "runTimeoutSeconds": 300,
+  "task": "Прочитай ${WS}/craft/WORLDBUILDER_AGENT.md.\nРежим: create\nПрочитай concept: ${WS}/projects/<book>/concept.md\nПрочитай: ${WS}/craft/worldbuilding-speculative.md\nШаблон: ${WS}/craft/templates/world-bible-speculative-template.md\nСохрани: ${WS}/projects/<book>/world-bible.md"
+})
+```
+
+## Футуролог (Этап 1b, sci-fi/постапок/альт.история)
+```
+WS="${WS}"
+sessions_spawn({
+  "runtime": "subagent", "mode": "run", "runTimeoutSeconds": 300,
+  "task": "Прочитай ${WS}/craft/FUTUROLOGIST_AGENT.md.\nРежим: build\nПрочитай concept: ${WS}/projects/<book>/concept.md\nПрочитай: ${WS}/craft/futurology.md\nЗапусти субагента-исследователя (sessions_spawn без agentId, внутри — web_search) для реальных трендов.\nСохрани: ${WS}/projects/<book>/futures-analysis.md"
+})
+```
+
+## Персонажник — Создание (Этап 2b)
+```
+WS="${WS}"
+sessions_spawn({
+  "runtime": "subagent", "mode": "run",
+  "task": "WS=${WS}\nПрочитай ${WS}/craft/CHARACTER_AGENT.md.\nРежим: create\nПрочитай concept: ${WS}/projects/<book>/concept.md\nПрочитай шаблон: ${WS}/craft/templates/characters-template.md\nИспользуй: ${WS}/craft/ (jung-12, enneagram-9, archetypes, truby, dialogue-mastery).\nСоздай персонажа: [имя, роль, описание]\nСохрани: ${WS}/projects/<book>/characters/[role]-[name].md"
+})
+```
+
+## Персонажник — Проверка (каждые 5 глав)
+```
+WS="${WS}"
+sessions_spawn({
+  "task": "WS=${WS}\nПрочитай ${WS}/craft/CHARACTER_AGENT.md. Режим: check.\nПерсонаж: ${WS}/projects/<book>/characters/<name>.md\nГлавы: ${WS}/projects/<book>/chapters/11-15\nПрочитай ${WS}/craft/dialogue-mastery.md.\nПроверь голос, поведение, арку, факты."
+})
+```
+
+## Редактор (Этап 5, TODO)
+
+```
+WS="${WS:-$PWD}"
+sessions_spawn({
+  "runtime": "subagent", "mode": "run",
+  "task": "Прочитай ${WS}/craft/EDITORIAL_AGENT.md. Режим: pass.\nПроход: structural (чеклист ${WS}/craft/editorial/checks/01-structural.md)\nГлавы: ${WS}/projects/<book>/chapters/\nСохрани отчёт: ${WS}/projects/<book>/editorial/pass-01-structural.md"
+})
+```

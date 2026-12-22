@@ -1,0 +1,21 @@
+# --- agent runtime / personal ---
+.openclaw/
+.learnings/
+memory/
+USER.md
+MEMORY.md
+
+# --- drafts & works-in-progress ---
+projects/*
+!projects/.gitkeep
+skills/*
+!skills/literature-text-redactor/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+__pycache__/
+node_modules/

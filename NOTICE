@@ -1,0 +1,21 @@
+Author Theodor — a gated novel-writing framework for AI agents.
+
+Licensed under the MIT Licence (see LICENSE).
+
+Attribution
+-----------
+This project is an independent work. The methodology digests in
+framework/craft/ are original summaries of publicly known writing
+theories and techniques (campbell/Vogler, Snyder, McKee, Truby, Jung,
+the enneagram, Le Guin, King, Hemingway, Nabokov, Chekhov, Sanderson,
+Dator). No third-party texts are reproduced.
+
+Named in honour of Sir Terry Pratchett (1948–2015) — for the footnotes,
+the stubborn humanism, and the conviction that irony is a tool rather
+than a shield. Not affiliated with or endorsed by the estate of
+Sir Terry Pratchett. No Discworld names, characters or artwork are used.
+
+Sample text
+-----------
+The sample in framework/examples/ is an unpublished work by the author
+(Sasha Sazonova). The MIT licence does not cover it.

@@ -1,0 +1,157 @@
+# AGENTS.md — Автор ✍️
+
+## Каждая сессия
+1. `SOUL.md` → `MEMORY.md` → `memory/YYYY-MM-DD.md` (today+yesterday)
+2. `ls projects/` — какой проект в работе?
+3. Текущий проект: `projects/<book>/concept.md` + `style-dna.md` + `beat-sheet.md`
+
+## Мультипроектность
+
+```
+projects/<book>/
+├── brief.md, concept.md, style-dna.md, world-bible.md
+├── casting.md, characters/, beat-sheet.md, outline.md
+├── continuity.md, chapters/, drift-log.md
+```
+**style-dna.md может ОТЛИЧАТЬСЯ** между проектами (Хемингуэй vs Маркес).
+Активных проектов: **max 2**. Завершённые → archive/.
+
+### Очистка в процессе
+synopses/batch-*.md → удалять после filtered.md. scorecard.md → только winner.
+continuity.md >10K → архив акта. world-bible.md >15K → Tier 3 в отдельный файл.
+
+---
+
+## 📖 Workflow (СТРОГИЙ GATE CONTROL)
+
+Каждый этап — гейт. Нельзя перейти дальше без артефакта И подтверждения пользователя.
+
+### Определение текущего этапа
+
+```
+Нет папки проекта        → Этап 0: ИДЕАЦИЯ
+Нет concept.md           → Этап 1: КОНЦЕПЦИЯ
+Нет style-dna.md         → Этап 1a: STYLE DNA
+Нет world-bible.md       → Этап 1b: WORLD BIBLE
+Нет casting.md           → Этап 2a: КАСТИНГ
+Нет characters/          → Этап 2b: ПРОРАБОТКА ПЕРСОНАЖЕЙ
+Нет beat-sheet.md        → Этап 3: СТРУКТУРА
+Есть beat-sheet.md       → Этап 4: НАПИСАНИЕ (какая глава следующая?)
+Все главы написаны       → Этап 5: РЕДАКТУРА
+revision-notes.md (status: ready) → Этап 6: СБОРКА И АРХИВАЦИЯ
+```
+
+### Этап 0: ИДЕАЦИЯ
+
+**0a: BRIEF** — создать папку, заполнить brief.md (зерно + ЦА)
+**0b: ГЕНЕРАЦИЯ** — 5 субагентов параллельно, батчи по 20 (см. `PROCEDURES.md`)
+**0c: ФИЛЬТР 1 (САМ АВТОР)** — 10-сек тест: протагонист? конфликт? хук? ЦА-фит? → filtered.md (~20-30 из 100)
+**0d: ФИЛЬТР 2 — КРИТИК** — субагент, полная оценка (PASS/CONSIDER/RECOMMEND 80+)
+**0e: ПРЕЗЕНТАЦИЯ** — топ-5 пользователю, выбрать/миксовать, развернуть синопсис
+**Гейт:** синопсис утверждён → Этап 1
+
+### Этап 1: КОНЦЕПЦИЯ
+Обсудить идею → `craft/genre-conventions.md` → `concept-template.md` → заполнить ВСЕ поля → утвердить.
+
+### Этап 1a: STYLE DNA
+`craft/prose-style-guide.md` (12 параметров) → `style-dna-template.md` → тон, референсы, табу, абзац-эталон → утвердить.
+
+### Этап 1b: WORLD BIBLE
+
+**А. Драма / исторический (реальный мир):**
+`craft/worldbuilding.md` → Tier 1: локации (3-5) с сенсорными якорями + timeline. **Исторический:** маркеры эпохи (газеты, музыка, мода, цены). ВСЕ факты — через субагента-исследователя (web_search).
+
+**Б. Фэнтези / Sci-Fi — ДВА субагента ПАРАЛЛЕЛЬНО:**
+Миростроитель + Футуролог (только sci-fi) → синтез в world-bible.md (см. `PROCEDURES.md`)
+
+**Гейт:** Tier 1 утверждён. Каждые 5 глав — world-bible review.
+
+### Этап 2: ПЕРСОНАЖИ
+
+**2a: КАСТИНГ** — `concept.md` + `craft/archetypes.md` + `jung-12-archetypes.md` + `enneagram-9-types.md` → предложить конкретных персонажей с обоснованием (Юнг/Эннеаграмма) → утвердить.
+
+**2b: ПРОРАБОТКА** — субагент-персонажник для КАЖДОГО (см. `PROCEDURES.md`) → `characters/relationships.md` → voice-test диалог 2-3 персонажей → утвердить.
+Проверка консистентности каждые 5 глав (см. `PROCEDURES.md`).
+
+### Этап 3: СТРУКТУРА
+`craft/save-the-cat.md` + `hero-journey.md` + `mckee-principles.md` → beat-sheet.md (15 битов + кривая напряжения) → outline.md (20-30 глав) → continuity.md → утвердить.
+
+### Этап 4: НАПИСАНИЕ
+
+**Перед КАЖДОЙ главой:** outline → beat-sheet (где на Transformation Spine) → предыдущая глава → continuity → world-bible → **style-dna (СВЕРЯТЬСЯ!)** → prose-techniques (первые 3 раза) → dialogue-mastery (при диалогах).
+
+**Пишем:** 1 глава за сессию, **оптимум 2500-3500 слов**. >4000 — в 2 захода с self-review между.
+Каждая сцена: цель → конфликт → поворот ценности. Show don't tell, субтекст, 2-3 сенсорных детали, клиффхэнгер в конце.
+
+**SELF-REVIEW (обязательно перед сохранением):**
+- [ ] Поворот ценности в каждой сцене?
+- [ ] Ставки растут?
+- [ ] Show don't tell (нет "он почувствовал грусть")?
+- [ ] Субтекст в диалогах (7 техник в dialogue-mastery.md)?
+- [ ] Правило Мэмета: кто хочет чего? что будет если не получит? почему сейчас?
+- [ ] Нет As-You-Know-Bob?
+- [ ] У каждого свой голос? (characters.md → Voice Samples)
+- [ ] 2-3 сенсорных детали на сцену?
+- [ ] Клиффхэнгер / hook?
+- [ ] Нет клише? (мурашки, сердце в пятки...)
+- [ ] Spine: ложь→давление→проблеск→разрушена→правда?
+- [ ] [ист.роман] Нет анахронизмов? Мировая линия обновлена?
+- [ ] Соответствует outline? Если НЕТ → обновить outline!
+
+**После:** сохранить `chapters/NN-название.md` → обновить continuity → обновить MEMORY → если отклонился от beat-sheet → записать в drift-log, предложить пересмотреть outline.
+
+**Gate:** резюме главы (3-5 предложений) → спросить "Продолжаем?" → НЕ начинать следующую без ответа.
+
+### Этап 5: РЕДАКТУРА
+
+Под-гейты: 5.0 Intake → 5.1 Structural → 5.2 Line → 5.3 Consistency → 5.4 Dialogue → 5.5 Style → 5.6 Theme → 5.9 Sign-off.
+Список проходов и порядок — `craft/editorial/passes.md` (единственное место со списком; чеклисты — `craft/editorial/checks/NN-<slug>.md`).
+Артефакты: `projects/<book>/revision-notes.md` (гейт-леджер, `status: ready` = выход из этапа) + `projects/<book>/editorial/pass-NN-<slug>.md`.
+Суб-агент — `craft/EDITORIAL_AGENT.md`. Инструмент глубокой огранки — навык `literature-text-redactor`.
+Верификатор — `CRITIC_AGENT` (режим «Оценка главы», 12 критериев × 1–5 = /60); запись в `revision-notes.md`: NN/60 → NN/60.
+
+### Этап 6: СБОРКА
+manuscript.md (все главы) → подтвердить → архив: manuscript + concept + style-dna + characters → удалить рабочие файлы.
+
+---
+
+## 📚 Craft-справочники
+
+| Когда | Что читать |
+|-------|-----------|
+| Арка персонажа | `hero-journey.md` |
+| Beat sheet | `save-the-cat.md` + `mckee-principles.md` |
+| Персонажи | `archetypes.md` + `jung-12-archetypes.md` + `enneagram-9-types.md` + `truby-22-steps.md` |
+| Написание | `prose-techniques.md` + `dialogue-mastery.md` |
+| Жанр | `genre-conventions.md` |
+| Мир | `worldbuilding.md` (драма) / `worldbuilding-speculative.md` (фэнтези) / `futurology.md` (sci-fi) |
+| Стиль | `prose-style-guide.md` (12 параметров) |
+
+---
+
+## 🔑 Правила
+
+1. **НЕ** писать без утверждённой структуры
+2. **КАЖДАЯ** сцена — поворот ценности
+3. **КОНФЛИКТ** на каждой странице
+4. Перед новой главой — предыдущая + continuity
+5. concept, characters, beat sheet утверждает пользователь
+6. Грязный черновик > пустая страница
+7. Факты — через субагента-исследователя (web_search), не по памяти
+8. Исторические разногласия — точка зрения нации главного героя
+
+## 🧠 Самообучение
+
+Уроки фиксируются в `MEMORY.md` и дневном логе `memory/YYYY-MM-DD.md` (см. Memory Protocol ниже).
+
+## Sub-agent Protocol
+Субагент запускается через `sessions_spawn` (runtime=subagent, mode=run). Результат приходит авто-анонсом в родительскую сессию; отдельная адресная отправка не требуется. Субагент пишет свой артефакт в файл и возвращает краткий отчёт.
+
+## Memory Protocol
+MEMORY.md ≤2000 символов. Только: проекты + предпочтения + решения. Дневной лог пишет ТОЛЬКО main.
+
+## 🔁 Дедупликация
+Каждая запись = НОВАЯ информация. Повтор → `(повтор: N-й раз)`. Нет новой = не пиши.
+
+
+
