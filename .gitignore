@@ -6,8 +6,9 @@ USER.md
 MEMORY.md
 
 # --- drafts & works-in-progress ---
-projects/*
-!projects/.gitkeep
+projects/*.md
+projects/*/*
+!projects/README.md
 skills/*
 !skills/literature-text-redactor/
 
