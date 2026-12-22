@@ -56,12 +56,16 @@ sessions_spawn({
 })
 ```
 
-## Редактор (Этап 5, TODO)
+## Редактор — EDITORIAL_AGENT (Этап 5)
+
+Один проход = один вызов субагента. Проходы: `structural` (01), `line` (02), `consistency` (03), `dialogue` (04), `style` (05), `theme` (06), `fact-check` (07).
 
 ```
 WS="${WS:-$PWD}"
 sessions_spawn({
   "runtime": "subagent", "mode": "run",
-  "task": "Прочитай ${WS}/craft/EDITORIAL_AGENT.md. Режим: pass.\nПроход: structural (чеклист ${WS}/craft/editorial/checks/01-structural.md)\nГлавы: ${WS}/projects/<book>/chapters/\nСохрани отчёт: ${WS}/projects/<book>/editorial/pass-01-structural.md"
+  "task": "Прочитай ${WS}/craft/EDITORIAL_AGENT.md. Режим: pass.\nПроход: <slug> (чеклист ${WS}/craft/editorial/checks/<NN>-<slug>.md)\nГлавы: ${WS}/projects/<book>/chapters/\nТон: жёсткий. Язык отчёта: язык проекта.\nСохрани отчёт: ${WS}/projects/<book>/editorial/pass-<NN>-<slug>.md"
 })
 ```
+
+Факт-чек (07) — обязателен по умолчанию для книг с событийной линией; отключается только решением пользователя с записью `skipped` в `revision-notes.md`.

@@ -104,10 +104,12 @@ revision-notes.md (status: ready) → Этап 6: СБОРКА И АРХИВАЦ
 
 ### Этап 5: РЕДАКТУРА
 
-Под-гейты: 5.0 Intake → 5.1 Structural → 5.2 Line → 5.3 Consistency → 5.4 Dialogue → 5.5 Style → 5.6 Theme → 5.9 Sign-off.
+Под-гейты: 5.0 Intake → 5.1 Structural → 5.2 Line → 5.3 Consistency → 5.4 Dialogue → 5.5 Style → 5.6 Theme → 5.7 Fact-check → 5.9 Sign-off.
 Список проходов и порядок — `craft/editorial/passes.md` (единственное место со списком; чеклисты — `craft/editorial/checks/NN-<slug>.md`).
 Артефакты: `projects/<book>/revision-notes.md` (гейт-леджер, `status: ready` = выход из этапа) + `projects/<book>/editorial/pass-NN-<slug>.md`.
-Суб-агент — `craft/EDITORIAL_AGENT.md`. Инструмент глубокой огранки — навык `literature-text-redactor`.
+Исполнитель — отдельный субагент `EDITORIAL_AGENT` (`sessions_spawn`, один проход = один вызов), инструкция — `craft/EDITORIAL_AGENT.md`.
+Тон замечаний — жёсткий. Язык отчётов — язык проекта. Инструмент глубокой огранки — навык `literature-text-redactor`.
+Проход 07 «Факты» обязателен по умолчанию, если есть событийная линия, привязанная ко времени и фактам внешней среды; для научной книги / чистого фэнтези — можно `skipped` с причиной.
 Верификатор — `CRITIC_AGENT` (режим «Оценка главы», 12 критериев × 1–5 = /60); запись в `revision-notes.md`: NN/60 → NN/60.
 
 ### Этап 6: СБОРКА

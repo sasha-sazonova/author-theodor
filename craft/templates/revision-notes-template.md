@@ -2,7 +2,7 @@
 artifact: revision-notes
 stage: 5
 status: draft          # draft | in_progress | ready
-passes_id: [01, 02, 03, 04, 05, 06]
+passes_id: [01, 02, 03, 04, 05, 06, 07]
 started: YYYY-MM-DD
 updated: YYYY-MM-DD
 ---
@@ -26,6 +26,9 @@ updated: YYYY-MM-DD
 | 04 | Dialogue | | todo | | | |
 | 05 | Style | | todo | | | |
 | 06 | Theme | | todo | | | |
+| 07 | Факты (fact-check) | | todo | | | |
+
+\* Проход 07 обязателен по умолчанию при наличии событийной линии, привязанной ко времени и фактам внешней среды. Отключение — `skipped` с причиной.
 
 ## Открытые вопросы
 
