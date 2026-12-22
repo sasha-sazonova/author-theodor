@@ -38,22 +38,22 @@
 
 ### Библиотека мастерства
 
-- **14 методичек** в `framework/craft/`: `hero-journey`, `save-the-cat`, `mckee-principles`, `truby-22-steps`, `jung-12-archetypes`, `enneagram-9-types`, `archetypes`, `dialogue-mastery`, `prose-techniques`, `prose-style-guide`, `genre-conventions`, `worldbuilding`, `worldbuilding-speculative`, `futurology`.
-- **10 шаблонов** в `framework/craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`.
-- **5 инструкций субагентов** `framework/craft/*_AGENT.md` + заглушка `EDITORIAL_AGENT.md`.
-- **Навык редактуры** `framework/skills/literature-text-redactor/` — литературный редактор-ювелир: 12 граней, 5 этапов огранки, 6 читателей.
+- **14 методичек** в `craft/`: `hero-journey`, `save-the-cat`, `mckee-principles`, `truby-22-steps`, `jung-12-archetypes`, `enneagram-9-types`, `archetypes`, `dialogue-mastery`, `prose-techniques`, `prose-style-guide`, `genre-conventions`, `worldbuilding`, `worldbuilding-speculative`, `futurology`.
+- **10 шаблонов** в `craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`.
+- **5 инструкций субагентов** `craft/*_AGENT.md` + заглушка `EDITORIAL_AGENT.md`.
+- **Навык редактуры** `skills/literature-text-redactor/` — литературный редактор-ювелир: 12 граней, 5 этапов огранки, 6 читателей.
 
 ### Двуязычность
 
-- `framework/` — русский канон, `framework/locales/en/` — английская версия (в работе, выйдет после завершения русского).
+- workspace — русский канон, `locales/en/` — английская версия (в работе, выйдет после завершения русского).
 - Витрина: `README.md` (EN) + `README.ru.md` (RU).
 - Один язык на файл, имена runtime-файлов не меняются.
 
 ### Быстрый старт
 
 ```bash
-# 1. Скопировать фреймворк в workspace агента AutoClaw
-cp -R framework/. ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
+# 1. Репозиторий — это и есть workspace агента. Для переноса в другую машину:
+cp -R . ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
 # 2. Заполнить USER.md и MEMORY.md (примеры — USER.example.md, MEMORY.example.md)
 # 3. Первое сообщение агенту: «Хочу написать книгу»
 ```
@@ -67,6 +67,6 @@ cp -R framework/. ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
 
 ### Лицензия
 
-MIT — см. `LICENSE`. Текст примера `framework/examples/` — произведение автора, MIT на него не распространяется.
+MIT — см. `LICENSE`. Текст примера `examples/` — произведение автора, MIT на него не распространяется.
 
 ---

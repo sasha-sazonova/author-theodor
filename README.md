@@ -38,22 +38,22 @@ English · [Русский](README.ru.md)
 
 ### Библиотека мастерства
 
-- **14 методичек** в `framework/craft/`: `hero-journey`, `save-the-cat`, `mckee-principles`, `truby-22-steps`, `jung-12-archetypes`, `enneagram-9-types`, `archetypes`, `dialogue-mastery`, `prose-techniques`, `prose-style-guide`, `genre-conventions`, `worldbuilding`, `worldbuilding-speculative`, `futurology`.
-- **10 шаблонов** в `framework/craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`.
-- **5 инструкций субагентов** `framework/craft/*_AGENT.md` + заглушка `EDITORIAL_AGENT.md`.
-- **Навык редактуры** `framework/skills/literature-text-redactor/` — литературный редактор-ювелир: 12 граней, 5 этапов огранки, 6 читателей.
+- **14 методичек** в `craft/`: `hero-journey`, `save-the-cat`, `mckee-principles`, `truby-22-steps`, `jung-12-archetypes`, `enneagram-9-types`, `archetypes`, `dialogue-mastery`, `prose-techniques`, `prose-style-guide`, `genre-conventions`, `worldbuilding`, `worldbuilding-speculative`, `futurology`.
+- **10 шаблонов** в `craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`.
+- **5 инструкций субагентов** `craft/*_AGENT.md` + заглушка `EDITORIAL_AGENT.md`.
+- **Навык редактуры** `skills/literature-text-redactor/` — литературный редактор-ювелир: 12 граней, 5 этапов огранки, 6 читателей.
 
 ### Двуязычность
 
-- `framework/` — русский канон, `framework/locales/en/` — английская версия (в работе, выйдет после завершения русского).
+- workspace — русский канон, `locales/en/` — английская версия (в работе, выйдет после завершения русского).
 - Витрина: `README.md` (EN) + `README.ru.md` (RU).
 - Один язык на файл, имена runtime-файлов не меняются.
 
 ### Быстрый старт
 
 ```bash
-# 1. Скопировать фреймворк в workspace агента AutoClaw
-cp -R framework/. ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
+# 1. Репозиторий — это и есть workspace агента. Для переноса в другую машину:
+cp -R . ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
 # 2. Заполнить USER.md и MEMORY.md (примеры — USER.example.md, MEMORY.example.md)
 # 3. Первое сообщение агенту: «Хочу написать книгу»
 ```
@@ -67,7 +67,7 @@ cp -R framework/. ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
 
 ### Лицензия
 
-MIT — см. `LICENSE`. Текст примера `framework/examples/` — произведение автора, MIT на него не распространяется.
+MIT — см. `LICENSE`. Текст примера `examples/` — произведение автора, MIT на него не распространяется.
 
 ---
 
@@ -103,14 +103,14 @@ Named in honour of Terry Pratchett (1948–2015) — for the footnotes, the stub
 
 ### Craft library
 
-- **14 guides** in `framework/craft/`: `hero-journey`, `save-the-cat`, `mckee-principles`, `truby-22-steps`, `jung-12-archetypes`, `enneagram-9-types`, `archetypes`, `dialogue-mastery`, `prose-techniques`, `prose-style-guide`, `genre-conventions`, `worldbuilding`, `worldbuilding-speculative`, `futurology`.
-- **10 templates** in `framework/craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`.
-- **5 subagent briefs** `framework/craft/*_AGENT.md` + the `EDITORIAL_AGENT.md` stub.
-- **Editorial skill** `framework/skills/literature-text-redactor/` — a literary editor-jeweller: 12 facets, 5 polishing stages, 6 readers.
+- **14 guides** in `craft/`: `hero-journey`, `save-the-cat`, `mckee-principles`, `truby-22-steps`, `jung-12-archetypes`, `enneagram-9-types`, `archetypes`, `dialogue-mastery`, `prose-techniques`, `prose-style-guide`, `genre-conventions`, `worldbuilding`, `worldbuilding-speculative`, `futurology`.
+- **10 templates** in `craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`.
+- **5 subagent briefs** `craft/*_AGENT.md` + the `EDITORIAL_AGENT.md` stub.
+- **Editorial skill** `skills/literature-text-redactor/` — a literary editor-jeweller: 12 facets, 5 polishing stages, 6 readers.
 
 ### Bilingual
 
-- `framework/` is the Russian canon; `framework/locales/en/` is the English version (planned, after the Russian project is finished; see `locales/README.md`).
+- workspace is the Russian canon; `locales/en/` is the English version (planned, after the Russian project is finished; see `locales/README.md`).
 - Showcase: `README.md` (EN) + `README.ru.md` (RU).
 - One language per file; runtime filenames never change.
 
@@ -118,7 +118,8 @@ Named in honour of Terry Pratchett (1948–2015) — for the footnotes, the stub
 
 ```bash
 # 1. Copy the framework into the AutoClaw agent workspace
-cp -R framework/. ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
+# репозиторий = workspace агента; если переносите в другую машину:
+cp -R . ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
 # 2. Fill in USER.md and MEMORY.md (examples: USER.example.md, MEMORY.example.md)
 # 3. First message to the agent: "I want to write a book"
 ```
@@ -127,4 +128,4 @@ Requires AutoClaw with subagent sessions (`sessions_spawn`). No packages to inst
 
 ### License
 
-MIT — see `LICENSE`. The sample text in `framework/examples/` is the author's work and is not covered by the MIT licence.
+MIT — see `LICENSE`. The sample text in `examples/` is the author's work and is not covered by the MIT licence.
