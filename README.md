@@ -117,8 +117,7 @@ Named in honour of Terry Pratchett (1948–2015) — for the footnotes, the stub
 ### Quick start
 
 ```bash
-# 1. Copy the framework into the AutoClaw agent workspace
-# репозиторий = workspace агента; если переносите в другую машину:
+# 1. The repository IS the agent workspace. To move it to another machine:
 cp -R . ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
 # 2. Fill in USER.md and MEMORY.md (examples: USER.example.md, MEMORY.example.md)
 # 3. First message to the agent: "I want to write a book"
