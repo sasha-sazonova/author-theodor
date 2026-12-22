@@ -64,8 +64,10 @@ sessions_spawn({
 WS="${WS:-$PWD}"
 sessions_spawn({
   "runtime": "subagent", "mode": "run",
-  "task": "Прочитай ${WS}/craft/EDITORIAL_AGENT.md. Режим: pass.\nПроход: <slug> (чеклист ${WS}/craft/editorial/checks/<NN>-<slug>.md)\nГлавы: ${WS}/projects/<book>/chapters/\nТон: жёсткий. Язык отчёта: язык проекта.\nСохрани отчёт: ${WS}/projects/<book>/editorial/pass-<NN>-<slug>.md"
+  "task": "Прочитай ${WS}/craft/EDITORIAL_AGENT.md (режим: pass) и ${WS}/craft/editorial/CHECKLIST_ON_THE_FLY.md.\nПроход: <NN> <slug>, чеклист ${WS}/craft/editorial/checks/<NN>-<slug>.md\nГлавы: ${WS}/projects/<book>/chapters/\nТон: жёсткий. Язык отчёта: язык проекта.\nПеред проверкой — наполни чеклист «на лету» (8–15 проверок под книгу). Для 07 — ${WS}/craft/editorial/SOURCES.md.\nСохрани отчёт: ${WS}/projects/<book>/editorial/pass-<NN>-<slug>.md"
 })
 ```
 
 Факт-чек (07) — обязателен по умолчанию для книг с событийной линией; отключается только решением пользователя с записью `skipped` в `revision-notes.md`.
+
+Чеклист наполняется «на лету»: в задачу субагента включи блок из `craft/editorial/CHECKLIST_ON_THE_FLY.md` (перед проверкой дописать в чеклист 8–15 проверок под книгу). Для 07 — источники по `craft/editorial/SOURCES.md`.
