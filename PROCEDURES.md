@@ -60,6 +60,8 @@ sessions_spawn({
 
 Один проход = один вызов субагента. Проходы: `structural` (01), `line` (02), `consistency` (03), `dialogue` (04), `style` (05), `theme` (06), `fact-check` (07).
 
+**5.0 Intake (делает основной агент, до первого прохода):** если `projects/<book>/revision-notes.md` нет — скопировать `craft/templates/revision-notes-template.md` в `projects/<book>/revision-notes.md`, заполнить раздел «Вход», поставить `status: in_progress`. Поле `passes_id` — 01–07.
+
 ```
 WS="${WS:-$PWD}"
 sessions_spawn({

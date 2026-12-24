@@ -23,10 +23,10 @@
 | 2a Кастинг → 2b Персонажи | архетипы (Юнг, эннеаграмма, Воглер), голоса | `casting.md`, `characters/` |
 | 3 Структура | 15 битов, Transformation Spine, 25 глав | `beat-sheet.md`, `outline.md`, `continuity.md` |
 | 4 Написание | глава за сессией, self-review | `chapters/NN-*.md` |
-| 5 Редактура | 6 проходов, чеклисты, верификатор | `revision-notes.md`, `editorial/pass-NN-*.md` |
+| 5 Редактура | 7 проходов, чеклисты, верификатор | `revision-notes.md`, `editorial/pass-NN-*.md` |
 | 6 Сборка | рукопись и архив | `manuscript.md` |
 
-### 5 субагентов
+### 5 субагентов + Редактор
 
 | Агент | Режимы | Что делает |
 |---|---|---|
@@ -39,7 +39,7 @@
 ### Библиотека мастерства
 
 - **14 методичек** в `craft/`: `hero-journey`, `save-the-cat`, `mckee-principles`, `truby-22-steps`, `jung-12-archetypes`, `enneagram-9-types`, `archetypes`, `dialogue-mastery`, `prose-techniques`, `prose-style-guide`, `genre-conventions`, `worldbuilding`, `worldbuilding-speculative`, `futurology`.
-- **10 шаблонов** в `craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`.
+- **10 шаблонов + 3 новых** в `craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`; редактура: `revision-notes-template`, `editorial-pass-template`, `drift-log-template`.
 - **5 инструкций субагентов** `craft/*_AGENT.md` + заглушка `EDITORIAL_AGENT.md`.
 - **Навык редактуры** `skills/literature-text-redactor/` — литературный редактор-ювелир: 12 граней, 5 этапов огранки, 6 читателей.
 

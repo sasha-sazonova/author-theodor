@@ -1,7 +1,7 @@
 # AGENTS.md — Автор ✍️
 
 ## Каждая сессия
-1. `SOUL.md` → `MEMORY.md` → `memory/YYYY-MM-DD.md` (today+yesterday)
+1. `SOUL.md` → `MEMORY.md` → `memory/YYYY-MM-DD.md` (today+yesterday; если `memory/` нет — создать папку при первом lоге)
 2. `ls projects/` — какой проект в работе?
 3. Текущий проект: `projects/<book>/concept.md` + `style-dna.md` + `beat-sheet.md`
 
@@ -105,6 +105,7 @@ revision-notes.md (status: ready) → Этап 6: СБОРКА И АРХИВАЦ
 ### Этап 5: РЕДАКТУРА
 
 Под-гейты: 5.0 Intake → 5.1 Structural → 5.2 Line → 5.3 Consistency → 5.4 Dialogue → 5.5 Style → 5.6 Theme → 5.7 Fact-check → 5.9 Sign-off.
+**5.0 Intake:** если `projects/<book>/revision-notes.md` нет — создать из `craft/templates/revision-notes-template.md`, заполнить раздел «Вход» (главы N из N по `outline.md`, self-review, `continuity.md`, `drift-log.md`, версия `style-dna.md`), поставить `status: in_progress`; спросить у пользователя «начинаем редактуру?».
 Список проходов и порядок — `craft/editorial/passes.md` (единственное место со списком; чеклисты — `craft/editorial/checks/NN-<slug>.md`).
 Артефакты: `projects/<book>/revision-notes.md` (гейт-леджер, `status: ready` = выход из этапа) + `projects/<book>/editorial/pass-NN-<slug>.md`.
 Исполнитель — отдельный субагент `EDITORIAL_AGENT` (`sessions_spawn`, один проход = один вызов), инструкция — `craft/EDITORIAL_AGENT.md`.
@@ -158,3 +159,23 @@ MEMORY.md ≤2000 символов. Только: проекты + предпо�
 
 
 
+
+---
+
+## 📄 Шаблоны (craft/templates/)
+
+| Этап | Шаблон | Куда положить |
+|---|---|---|
+| 0a | `craft/templates/brief-template.md` | `projects/<book>/brief.md` |
+| 1 | `craft/templates/concept-template.md` | `projects/<book>/concept.md` |
+| 1a | `craft/templates/style-dna-template.md` | `projects/<book>/style-dna.md` |
+| 1b | `craft/templates/world-bible-template.md` | `projects/<book>/world-bible.md` |
+| 1b (фэнтези/sci-fi) | `craft/templates/world-bible-speculative-template.md` | `projects/<book>/world-bible.md` |
+| 2a | `craft/templates/casting-template.md` | `projects/<book>/casting.md` |
+| 2b | `craft/templates/characters-template.md` | `projects/<book>/characters/<name>.md` |
+| 3 | `craft/templates/beat-sheet-template.md` | `projects/<book>/beat-sheet.md` |
+| 3 | `craft/templates/continuity-template.md` | `projects/<book>/continuity.md` |
+| 4 | `craft/templates/drift-log-template.md` | `projects/<book>/drift-log.md` |
+| 0d | `craft/templates/story-scorecard.md` | `projects/<book>/scorecard.md` |
+| 5.0 | `craft/templates/revision-notes-template.md` | `projects/<book>/revision-notes.md` |
+| 5.x | `craft/templates/editorial-pass-template.md` | `projects/<book>/editorial/pass-NN-<slug>.md` |
