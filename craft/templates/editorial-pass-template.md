@@ -2,23 +2,38 @@
 artifact: editorial-pass
 pass: NN
 slug: structural
+book: <book>
 date: YYYY-MM-DD
 agent: main | EDITORIAL_AGENT
 scope: chapters NN-NN
 inputs: []
+checks_extra: projects/<book>/editorial/checks/NN-<slug>.md
 status: open           # open | applied | closed
 ---
 
 # Проход NN — [название]
 
 ## Цель прохода
-(из чеклиста `craft/editorial/checks/NN-<slug>.md`)
+(общий чеклист `craft/editorial/checks/NN-<slug>.md` + уточнения книги
+`projects/<book>/editorial/checks/NN-<slug>.md`)
 
 ## Находки
 
 | ID | Глава/сцена | Цитата или локация | Проблема | Предложенное исправление | Severity | Решение |
 |----|-------------|--------------------|----------|---------------------------|----------|---------|
 | | | | | | | accepted/rejected/deferred |
+
+## Факты (только проход 07)
+
+| ID | Глава | Факт (цитата) | Статус | url_1 | url_2 | domain_1 | domain_2 | тип | дата_данных | severity |
+|----|-------|---------------|--------|-------|-------|----------|----------|-----|-------------|----------|
+| F-01 | | | ПОДТВЕРЖДЁН / ПРОТИВОРЕЧИТ / НЕ НАЙДЕНО / Н/П / НЕ ПРОВЕРЕНО | | | | | первоисточник / вторичный | | |
+
+- невалидных строк (ПОДТВЕРЖДЁН без 2 разных доменов или первоисточника): N
+
+## Чеклист: что добавлено этим прогоном
+
+- (какие проверки добавлены в `projects/<book>/editorial/checks/NN-<slug>.md`; общий чеклист не правился)
 
 ## Применённые правки
 

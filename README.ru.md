@@ -54,7 +54,7 @@
 ```bash
 # 1. Репозиторий — это и есть workspace агента. Для переноса в другую машину:
 cp -R . ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
-# 2. Заполнить USER.md и MEMORY.md (примеры — USER.example.md, MEMORY.example.md)
+# 2. Заполнить USER.md (пример — USER.example.md); память ведёт харнесс
 # 3. Первое сообщение агенту: «Хочу написать книгу»
 ```
 

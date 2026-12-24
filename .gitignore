@@ -1,9 +1,7 @@
 # --- agent runtime / personal ---
 .openclaw/
 .learnings/
-memory/
 USER.md
-MEMORY.md
 
 # --- drafts & works-in-progress ---
 projects/*.md

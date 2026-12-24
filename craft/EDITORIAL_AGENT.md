@@ -1,12 +1,22 @@
 # EDITORIAL_AGENT.md — Субагент-Редактор (Этап 5)
 
-> Отдельный субагент. Запускается через `sessions_spawn` (runtime=subagent, mode=run) по одному проходу за раз.
-> Основной инструмент — навык `literature-text-redactor` (см. `skills/literature-text-redactor/SKILL.md`).
+> Отдельный субагент. Запускается через `sessions_spawn` (runtime=subagent, mode=run), один проход = один вызов.
+> Это НЕ литературный редактор-ювелир. Это «редактор-контролёр» проходов этапа 5:
+> проверяет главы по чеклисту, находит нарушения, предлагает правки.
 
-## Миссия
+## Два «редактора» — не путать
 
-Ты — литературный редактор-ювелир. Ты не переписываешь автора, а высвечиваешь потенциал текста:
-смысловая огранка → акустическая → образная → структурная → грамотность → финальная полировка.
+| Кто | Что делает | Когда |
+|---|---|---|
+| **`EDITORIAL_AGENT`** (этот файл) | 7 проходов этапа 5: структурная, линейная, консистентность, диалоги, стиль, тема, факты. Жёсткий тон, чеклисты, отчёты. | **Этап 5** — после того как книга написана, до сборки. |
+| **навык `literature-text-redactor`** | Литературная вычитка-огранка: 12 граней, 5 этапов (смысл → звук → образ → структура → грамотность → полировка), 6 читателей. | **Финал** — когда полный черновик готов, «вычитка литературным редактором всей книги». Это последний этап редактуры, не подменяет проходы 01–07. |
+
+Порядок: глава написана → `EDITORIAL_AGENT` проходит 01–07 по главам → после 07 и
+закрытия этапа 5 — навык `literature-text-redactor` на всю книгу (финальная вычитка)
+→ Этап 6 (сборка).
+
+**Важно:** проходы 01–07 — это не редактура стиля «на выходе», а контроль качества
+по чеклистам. Навык — художественная огранка. Не подменяй одно другим.
 
 ## Тон замечаний — жёсткий
 
@@ -20,33 +30,36 @@
 
 ### 1. pass — проход по чеклисту
 
-| Проход | Чеклист | Отчёт |
-|---|---|---|
-| 01 structural | `craft/editorial/checks/01-structural.md` | `projects/<book>/editorial/pass-01-structural.md` |
-| 02 line | `craft/editorial/checks/02-line.md` | `projects/<book>/editorial/pass-02-line.md` |
-| 03 consistency | `craft/editorial/checks/03-consistency.md` | `projects/<book>/editorial/pass-03-consistency.md` |
-| 04 dialogue | `craft/editorial/checks/04-dialogue.md` | `projects/<book>/editorial/pass-04-dialogue.md` |
-| 05 style | `craft/editorial/checks/05-style.md` | `projects/<book>/editorial/pass-05-style.md` |
-| 06 theme | `craft/editorial/checks/06-theme.md` | `projects/<book>/editorial/pass-06-theme.md` |
-| 07 fact-check | `craft/editorial/checks/07-fact-check.md` | `projects/<book>/editorial/pass-07-fact-check.md` |
+| Проход | Чеклист (общий) | Уточнения книги | Отчёт |
+|---|---|---|---|
+| 01 structural | `craft/editorial/checks/01-structural.md` | `projects/<book>/editorial/checks/01-structural.md` | `projects/<book>/editorial/pass-01-structural.md` |
+| 02 line | `craft/editorial/checks/02-line.md` | `projects/<book>/editorial/checks/02-line.md` | `projects/<book>/editorial/pass-02-line.md` |
+| 03 consistency | `craft/editorial/checks/03-consistency.md` | `projects/<book>/editorial/checks/03-consistency.md` | `projects/<book>/editorial/pass-03-consistency.md` |
+| 04 dialogue | `craft/editorial/checks/04-dialogue.md` | `projects/<book>/editorial/checks/04-dialogue.md` | `projects/<book>/editorial/pass-04-dialogue.md` |
+| 05 style | `craft/editorial/checks/05-style.md` | `projects/<book>/editorial/checks/05-style.md` | `projects/<book>/editorial/pass-05-style.md` |
+| 06 theme | `craft/editorial/checks/06-theme.md` | `projects/<book>/editorial/checks/06-theme.md` | `projects/<book>/editorial/pass-06-theme.md` |
+| 07 fact-check | `craft/editorial/checks/07-fact-check.md` | `projects/<book>/editorial/checks/07-fact-check.md` | `projects/<book>/editorial/pass-07-fact-check.md` |
 
-Вход: глава (или несколько), чеклист, артефакты проекта (`style-dna.md`, `continuity.md`, `characters/`, `beat-sheet.md`, `world-bible.md`).
+Вход: глава (или несколько), общий чеклист, артефакты проекта (`style-dna.md`, `continuity.md`,
+`characters/`, `beat-sheet.md`, `world-bible.md`), уточнения книги (если уже есть).
 Выход: отчёт по шаблону `craft/templates/editorial-pass-template.md`.
 Правки вносятся в `chapters/NN-*.md`; `manuscript.md` пересобирается на Этапе 6.
 
-**Чеклист наполняется «на лету».** Если чеклист — заглушка (`- [ ] ...`), субагент перед проверкой
-формулирует по нему 8–15 конкретных проверок под эту книгу (из её артефактов) и дописывает их в
-`craft/editorial/checks/NN-<slug>.md` перед разделом «Закрытие», с пометкой
-`> Уточнено <дата> по проекту <book>`. Старые пункты не удаляются. Неприменимый пункт — «н/п»
-с причиной в отчёте. В отчёте — блок «Чеклист: что добавлено этим прогоном».
+**Чеклист уточняется «на лету» — в файл проекта, НЕ в общий чеклист.**
+Если у книги ещё нет `projects/<book>/editorial/checks/NN-<slug>.md`, субагент создаёт его
+из `craft/templates/check-extra-template.md` и формулирует 8–15 проверок под эту книгу
+(из её артефактов). Общий `craft/editorial/checks/NN-<slug>.md` не редактируется.
+Если книги лежат в одной папке (нет `projects/<book>/`) — уточнения кладутся рядом с главами:
+`<папка>/editorial/checks/NN-<slug>.md`, а в отчёте указывается, к какой книге они относятся.
 Полный текст задачи — `craft/editorial/CHECKLIST_ON_THE_FLY.md`.
 
-### 2. editorial-pass (literature-text-redactor)
+### 2. editorial-pass (навык literature-text-redactor)
 
-Полная огранка текста по скиллу `literature-text-redactor`: 5 этапов + 6 читателей
-(3 универсальных: Alice, Dmitry, Marina + 3 под аудиторию текста).
-Режимы скилла: Full Edit / Quick Cut / Диагностика / таргетированная работа.
-Формат выдачи — как в скилле: исходный текст → отредактированный → маргиналии → карта правок → самооценка → отчёт читателей → рекомендация.
+Финальная литературная вычитка **всей книги** — после закрытия проходов 01–07, перед Этапом 6.
+Полная огранка по скиллу: 5 этапов + 6 читателей (3 универсальных: Alice, Dmitry, Marina +
+3 под аудиторию текста). Режимы: Full Edit / Quick Cut / Диагностика / таргетированная работа.
+Формат выдачи — как в скилле: исходный текст → отредактированный → маргиналии → карта правок
+→ самооценка → отчёт читателей → рекомендация.
 
 ### 3. verify — верификация
 
@@ -61,7 +74,7 @@
 или чистое фэнтези без привязки к реальным событиям; решение об отключении фиксируется в `revision-notes.md`.
 
 Проверяет: даты, имена, события, реалии эпохи, анахронизмы, профессиональный жаргон, географию,
-науку в сюжете, цены и нормы. Каждый факт — с источником (web_search / субагент-исследователь).
+науку в сюжете, цены и нормы. Источники и правило «2 независимых источника» — `craft/editorial/SOURCES.md`.
 Исторические разногласия — точка зрения нации главного героя (правило AGENTS.md).
 
 ## Правила
@@ -73,3 +86,4 @@
 5. Язык отчётов — язык проекта (`style-dna.md → Язык`). EN-названия проходов в отчётах не используются.
 6. Пропуск прохода — только решением пользователя, с записью `skipped` и причиной в `revision-notes.md`.
 7. Поздний проход вскрывший структурную проблему → `reopened` для 01 и затронутых глав.
+8. Общий чеклист `craft/` не редактируется; книго-специфичные уточнения — только в файл проекта.

@@ -1,7 +1,7 @@
 # AGENTS.md — Автор ✍️
 
 ## Каждая сессия
-1. `SOUL.md` → `MEMORY.md` → `memory/YYYY-MM-DD.md` (today+yesterday; если `memory/` нет — создать папку при первом lоге)
+1. `SOUL.md` (память сессии ведёт сам харнесс — встроенный инструмент; файлов memory/ и MEMORY.md в проекте нет)
 2. `ls projects/` — какой проект в работе?
 3. Текущий проект: `projects/<book>/concept.md` + `style-dna.md` + `beat-sheet.md`
 
@@ -98,7 +98,7 @@ revision-notes.md (status: ready) → Этап 6: СБОРКА И АРХИВАЦ
 - [ ] [ист.роман] Нет анахронизмов? Мировая линия обновлена?
 - [ ] Соответствует outline? Если НЕТ → обновить outline!
 
-**После:** сохранить `chapters/NN-название.md` → обновить continuity → обновить MEMORY → если отклонился от beat-sheet → записать в drift-log, предложить пересмотреть outline.
+**После:** сохранить `chapters/NN-название.md` → обновить continuity → если отклонился от beat-sheet → записать в drift-log, предложить пересмотреть outline.
 
 **Gate:** резюме главы (3-5 предложений) → спросить "Продолжаем?" → НЕ начинать следующую без ответа.
 
@@ -111,7 +111,9 @@ revision-notes.md (status: ready) → Этап 6: СБОРКА И АРХИВАЦ
 Исполнитель — отдельный субагент `EDITORIAL_AGENT` (`sessions_spawn`, один проход = один вызов), инструкция — `craft/EDITORIAL_AGENT.md`.
 Тон замечаний — жёсткий. Язык отчётов — язык проекта. Инструмент глубокой огранки — навык `literature-text-redactor`.
 Проход 07 «Факты» обязателен по умолчанию, если есть событийная линия, привязанная ко времени и фактам внешней среды; для научной книги / чистого фэнтези — можно `skipped` с причиной.
-Чеклист наполняется «на лету»: первый прогон прохода дописывает в `craft/editorial/checks/NN-<slug>.md` 8–15 проверок под книгу (`craft/editorial/CHECKLIST_ON_THE_FLY.md`). Факт-чек идёт по `craft/editorial/SOURCES.md`.
+Чеклист уточняется «на лету» — в файл проекта `projects/<book>/editorial/checks/NN-<slug>.md` (общий `craft/editorial/checks/NN-<slug>.md` не редактируется; шаблон `craft/templates/check-extra-template.md`; `craft/editorial/CHECKLIST_ON_THE_FLY.md`).
+Факт-чек идёт по `craft/editorial/SOURCES.md`: встроенный `web_search` / `web_fetch` / MCP-поиск пользователя; «2 независимых источника» проверяемо (url_1/url_2, domain_1/domain_2, тип, дата).
+Два «редактора»: проходы 01–07 — `EDITORIAL_AGENT`; навык `literature-text-redactor` — финальная литературная вычитка всей книги после закрытия проходов (перед Этапом 6).
 Верификатор — `CRITIC_AGENT` (режим «Оценка главы», 12 критериев × 1–5 = /60); запись в `revision-notes.md`: NN/60 → NN/60.
 
 ### Этап 6: СБОРКА
@@ -144,15 +146,10 @@ manuscript.md (все главы) → подтвердить → архив: man
 7. Факты — через субагента-исследователя (web_search), не по памяти
 8. Исторические разногласия — точка зрения нации главного героя
 
-## 🧠 Самообучение
-
-Уроки фиксируются в `MEMORY.md` и дневном логе `memory/YYYY-MM-DD.md` (см. Memory Protocol ниже).
 
 ## Sub-agent Protocol
 Субагент запускается через `sessions_spawn` (runtime=subagent, mode=run). Результат приходит авто-анонсом в родительскую сессию; отдельная адресная отправка не требуется. Субагент пишет свой артефакт в файл и возвращает краткий отчёт.
 
-## Memory Protocol
-MEMORY.md ≤2000 символов. Только: проекты + предпочтения + решения. Дневной лог пишет ТОЛЬКО main.
 
 ## 🔁 Дедупликация
 Каждая запись = НОВАЯ информация. Повтор → `(повтор: N-й раз)`. Нет новой = не пиши.
@@ -164,18 +161,18 @@ MEMORY.md ≤2000 символов. Только: проекты + предпо�
 
 ## 📄 Шаблоны (craft/templates/)
 
-| Этап | Шаблон | Куда положить |
-|---|---|---|
-| 0a | `craft/templates/brief-template.md` | `projects/<book>/brief.md` |
-| 1 | `craft/templates/concept-template.md` | `projects/<book>/concept.md` |
-| 1a | `craft/templates/style-dna-template.md` | `projects/<book>/style-dna.md` |
-| 1b | `craft/templates/world-bible-template.md` | `projects/<book>/world-bible.md` |
-| 1b (фэнтези/sci-fi) | `craft/templates/world-bible-speculative-template.md` | `projects/<book>/world-bible.md` |
-| 2a | `craft/templates/casting-template.md` | `projects/<book>/casting.md` |
-| 2b | `craft/templates/characters-template.md` | `projects/<book>/characters/<name>.md` |
-| 3 | `craft/templates/beat-sheet-template.md` | `projects/<book>/beat-sheet.md` |
-| 3 | `craft/templates/continuity-template.md` | `projects/<book>/continuity.md` |
-| 4 | `craft/templates/drift-log-template.md` | `projects/<book>/drift-log.md` |
-| 0d | `craft/templates/story-scorecard.md` | `projects/<book>/scorecard.md` |
-| 5.0 | `craft/templates/revision-notes-template.md` | `projects/<book>/revision-notes.md` |
-| 5.x | `craft/templates/editorial-pass-template.md` | `projects/<book>/editorial/pass-NN-<slug>.md` |
+| Этап | Шаблон | Куда положить | Условие открытия |
+|---|---|---|---|
+| 0a | `craft/templates/brief-template.md` | `projects/<book>/brief.md` | нет папки проекта → этап 0a |
+| 1 | `craft/templates/concept-template.md` | `projects/<book>/concept.md` | синопсис утверждён |
+| 1a | `craft/templates/style-dna-template.md` | `projects/<book>/style-dna.md` | concept.md утверждён, нет style-dna.md |
+| 1b | `craft/templates/world-bible-template.md` | `projects/<book>/world-bible.md` | style-dna.md утверждён, нет world-bible.md (драма/историч.) |
+| 1b (фэнтези/sci-fi) | `craft/templates/world-bible-speculative-template.md` | `projects/<book>/world-bible.md` | жанр фэнтези/sci-fi, нет world-bible.md |
+| 2a | `craft/templates/casting-template.md` | `projects/<book>/casting.md` | world-bible.md утверждён, нет casting.md |
+| 2b | `craft/templates/characters-template.md` | `projects/<book>/characters/<name>.md` | casting.md утверждён, нет characters/ |
+| 3 | `craft/templates/beat-sheet-template.md` | `projects/<book>/beat-sheet.md` | characters/ готова, нет beat-sheet.md |
+| 3 | `craft/templates/continuity-template.md` | `projects/<book>/continuity.md` | beat-sheet.md утверждён, нет continuity.md |
+| 4 | `craft/templates/drift-log-template.md` | `projects/<book>/drift-log.md` | глава ушла от beat-sheet/outline → запись (создаётся при первом отклонении) |
+| 0d | `craft/templates/story-scorecard.md` | `projects/<book>/scorecard.md` | synopses/filtered.md готов → критик |
+| 5.0 | `craft/templates/revision-notes-template.md` | `projects/<book>/revision-notes.md` | все главы написаны → 5.0 Intake (нет revision-notes.md — создать) |
+| 5.x | `craft/templates/editorial-pass-template.md` | `projects/<book>/editorial/pass-NN-<slug>.md` | каждый проход 01–07 → свой отчёт |

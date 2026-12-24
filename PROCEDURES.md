@@ -66,10 +66,16 @@ sessions_spawn({
 WS="${WS:-$PWD}"
 sessions_spawn({
   "runtime": "subagent", "mode": "run",
-  "task": "Прочитай ${WS}/craft/EDITORIAL_AGENT.md (режим: pass) и ${WS}/craft/editorial/CHECKLIST_ON_THE_FLY.md.\nПроход: <NN> <slug>, чеклист ${WS}/craft/editorial/checks/<NN>-<slug>.md\nГлавы: ${WS}/projects/<book>/chapters/\nТон: жёсткий. Язык отчёта: язык проекта.\nПеред проверкой — наполни чеклист «на лету» (8–15 проверок под книгу). Для 07 — ${WS}/craft/editorial/SOURCES.md.\nСохрани отчёт: ${WS}/projects/<book>/editorial/pass-<NN>-<slug>.md"
+  "task": "Прочитай ${WS}/craft/EDITORIAL_AGENT.md (режим: pass) и ${WS}/craft/editorial/CHECKLIST_ON_THE_FLY.md.\nПроход: <NN> <slug>. Книга: <book>, папка ${WS}/projects/<book>/\nОбщий чеклист: ${WS}/craft/editorial/checks/<NN>-<slug>.md (не редактируй)\nГлавы: ${WS}/projects/<book>/chapters/\nТон: жёсткий. Язык отчёта: язык проекта.\nУточни чеклист «на лету» В ФАЙЛ ПРОЕКТА: ${WS}/projects/<book>/editorial/checks/<NN>-<slug>.md (шаблон craft/templates/check-extra-template.md).\nДля 07 — источники по ${WS}/craft/editorial/SOURCES.md (встроенный web_search/web_fetch или MCP-поиск; 2 независимых источника).\nСохрани отчёт: ${WS}/projects/<book>/editorial/pass-<NN>-<slug>.md"
 })
 ```
 
 Факт-чек (07) — обязателен по умолчанию для книг с событийной линией; отключается только решением пользователя с записью `skipped` в `revision-notes.md`.
 
-Чеклист наполняется «на лету»: в задачу субагента включи блок из `craft/editorial/CHECKLIST_ON_THE_FLY.md` (перед проверкой дописать в чеклист 8–15 проверок под книгу). Для 07 — источники по `craft/editorial/SOURCES.md`.
+Чеклист: общий `craft/editorial/checks/NN-<slug>.md` не правится; уточнения под книгу — в `projects/<book>/editorial/checks/NN-<slug>.md`. Если книги лежат в одной папке без `projects/<book>/` — уточнения рядом с главами (`<папка>/editorial/checks/NN-<slug>.md`), в отчёте указать книгу.
+
+## Финальная литературная вычитка — навык literature-text-redactor (после 5.7, перед Этапом 6)
+
+Запускается **после закрытия всех проходов 01–07**, на полную книгу (`manuscript.md` или все главы):
+навык `literature-text-redactor` — 12 граней, 5 этапов огранки, 6 читателей. Это НЕ проходы 01–07:
+проходы — контроль по чеклистам, навык — художественная огранка полного черновика.

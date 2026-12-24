@@ -54,7 +54,7 @@ English · [Русский](README.ru.md)
 ```bash
 # 1. Репозиторий — это и есть workspace агента. Для переноса в другую машину:
 cp -R . ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
-# 2. Заполнить USER.md и MEMORY.md (примеры — USER.example.md, MEMORY.example.md)
+# 2. Заполнить USER.md (пример — USER.example.md); память ведёт харнесс
 # 3. Первое сообщение агенту: «Хочу написать книгу»
 ```
 
@@ -119,7 +119,7 @@ Named in honour of Terry Pratchett (1948–2015) — for the footnotes, the stub
 ```bash
 # 1. The repository IS the agent workspace. To move it to another machine:
 cp -R . ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
-# 2. Fill in USER.md and MEMORY.md (examples: USER.example.md, MEMORY.example.md)
+# 2. Fill in USER.md (example: USER.example.md); session memory is handled by the harness
 # 3. First message to the agent: "I want to write a book"
 ```
 
