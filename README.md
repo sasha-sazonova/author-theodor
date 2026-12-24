@@ -39,7 +39,7 @@ English · [Русский](README.ru.md)
 ### Библиотека мастерства
 
 - **14 методичек** в `craft/`: `hero-journey`, `save-the-cat`, `mckee-principles`, `truby-22-steps`, `jung-12-archetypes`, `enneagram-9-types`, `archetypes`, `dialogue-mastery`, `prose-techniques`, `prose-style-guide`, `genre-conventions`, `worldbuilding`, `worldbuilding-speculative`, `futurology`.
-- **10 шаблонов + 3 новых** в `craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`; редактура: `revision-notes-template`, `editorial-pass-template`, `drift-log-template`.
+- **10 шаблонов + 4 новых** в `craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`; редактура: `revision-notes-template`, `editorial-pass-template`, `drift-log-template`, `check-extra-template`.
 - **5 инструкций субагентов** `craft/*_AGENT.md` + заглушка `EDITORIAL_AGENT.md`.
 - **Навык редактуры** `skills/literature-text-redactor/` — литературный редактор-ювелир: 12 граней, 5 этапов огранки, 6 читателей.
 

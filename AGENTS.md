@@ -176,3 +176,4 @@ manuscript.md (все главы) → подтвердить → архив: man
 | 0d | `craft/templates/story-scorecard.md` | `projects/<book>/scorecard.md` | synopses/filtered.md готов → критик |
 | 5.0 | `craft/templates/revision-notes-template.md` | `projects/<book>/revision-notes.md` | все главы написаны → 5.0 Intake (нет revision-notes.md — создать) |
 | 5.x | `craft/templates/editorial-pass-template.md` | `projects/<book>/editorial/pass-NN-<slug>.md` | каждый проход 01–07 → свой отчёт |
+| 5.x | `craft/templates/check-extra-template.md` | `projects/<book>/editorial/checks/NN-<slug>.md` | первый прогон прохода по книге (уточнения под книгу) |

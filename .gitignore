@@ -2,6 +2,8 @@
 .openclaw/
 .learnings/
 USER.md
+.opencode/
+config/
 
 # --- drafts & works-in-progress ---
 projects/*.md
