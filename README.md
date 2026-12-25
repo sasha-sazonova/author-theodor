@@ -1,134 +1,192 @@
+<div align="center">
+
 # Author Theodor ✍️
 
-*A gated novel-writing framework for AI agents — named in honour of Sir Terry Pratchett.*
+**A novel-writing framework for AI agents.**
+From an idea — to a manuscript you can defend.
 
-English · [Русский](README.ru.md)
+[Quick start](#-quick-start) · [What it is](#what-it-is) · [The book's route](#the-books-route) · [Full guide](USER-GUIDE.en.md)
 
----
+**English** — **this file** · [Русский](README.ru.md)
 
-## Что это (RU)
-
-**Author Theodor** — писательский фреймворк для AI-агентов: персона-автор, процедура с жёсткими гейтами и библиотека мастерства из 14 методичек. Он не пишет книгу за вас — он пишет с вами и не двигается дальше без артефакта и вашего «да».
-
-Назван в честь Терри Пратчетта (1948–2015) — за сноски, упрямый гуманизм и уверенность, что ирония — инструмент, а не щит. Проект независимый и с правообладателями не связан.
-
-### Пайплайн: 7 этапов, 0–6
-
-| Этап | Что происходит | Артефакт-выход |
-|---|---|---|
-| 0 Идеация | бриф → 100 синопсисов → фильтр → критик → топ-5 | `brief.md`, `filtered.md`, `scorecard.md` |
-| 1 Концепция | жанр, тема, логлайн, синопсис | `concept.md` |
-| 1a Style DNA | 12 параметров стиля, тон, табу | `style-dna.md` |
-| 1b World Bible | локации, правила мира, эпохи | `world-bible.md` |
-| 2a Кастинг → 2b Персонажи | архетипы (Юнг, эннеаграмма, Воглер), голоса | `casting.md`, `characters/` |
-| 3 Структура | 15 битов, Transformation Spine, 25 глав | `beat-sheet.md`, `outline.md`, `continuity.md` |
-| 4 Написание | глава за сессией, self-review | `chapters/NN-*.md` |
-| 5 Редактура | 7 проходов, чеклисты, верификатор | `revision-notes.md`, `editorial/pass-NN-*.md` |
-| 6 Сборка | рукопись и архив | `manuscript.md` |
-
-### 5 субагентов + Редактор
-
-| Агент | Режимы | Что делает |
-|---|---|---|
-| Генератор | batch | массовая генерация синопсисов |
-| Критик | scorecard, synopsis, chapter, character | независимая оценка, 12 критериев × 1–5 = /60 |
-| Персонажник | create, check, deepen, voice-test | персонажи: Юнг + эннеаграмма + Воглер |
-| Миростроитель | create, check, deepen, fact-check | фэнтези/sci-fi: 3 закона Сандерсона |
-| Футуролог | build, verify, scout, alt-history | тренды, каскад последствий, Датор |
-
-### Библиотека мастерства
-
-- **14 методичек** в `craft/`: `hero-journey`, `save-the-cat`, `mckee-principles`, `truby-22-steps`, `jung-12-archetypes`, `enneagram-9-types`, `archetypes`, `dialogue-mastery`, `prose-techniques`, `prose-style-guide`, `genre-conventions`, `worldbuilding`, `worldbuilding-speculative`, `futurology`.
-- **10 шаблонов + 4 новых** в `craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`; редактура: `revision-notes-template`, `editorial-pass-template`, `drift-log-template`, `check-extra-template`.
-- **5 инструкций субагентов** `craft/*_AGENT.md` + заглушка `EDITORIAL_AGENT.md`.
-- **Навык редактуры** `skills/literature-text-redactor/` — литературный редактор-ювелир: 12 граней, 5 этапов огранки, 6 читателей.
-
-### Двуязычность
-
-- workspace — русский канон, `locales/en/` — английская версия (в работе, выйдет после завершения русского).
-- Витрина: `README.md` (EN) + `README.ru.md` (RU).
-- Один язык на файл, имена runtime-файлов не меняются.
-
-### Быстрый старт
-
-```bash
-# 1. Репозиторий — это и есть workspace агента. Для переноса в другую машину:
-cp -R . ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
-# 2. Заполнить USER.md (пример — USER.example.md); память ведёт харнесс
-# 3. Первое сообщение агенту: «Хочу написать книгу»
-```
-
-Требования: AutoClaw с поддержкой субагент-сессий (`sessions_spawn`). Установленных пакетов не нужно.
-
-### Статус
-
-- v1.0 — перенос с OpenClaw на AutoClaw, санитизация, стадия «Редактура», пример первого этапа.
-- Английская версия фреймворка — после завершения русского проекта.
-
-### Лицензия
-
-MIT — см. `LICENSE`. Текст примера `examples/` — произведение автора, MIT на него не распространяется.
+</div>
 
 ---
 
-## English
+## ⚡ Quick start
 
-**Author Theodor** — a gated novel-writing framework for AI agents: an author persona, a strict gate-controlled workflow, and a craft library of 14 methodology guides. It does not write the book for you — it writes with you and will not move on without an artifact and your "yes".
+**Already running AutoClaw, OpenClaw, or another harness? You are three steps from the first chapter.**
 
-Named in honour of Terry Pratchett (1948–2015) — for the footnotes, the stubborn humanism, and the conviction that irony is a tool rather than a shield. This is an independent project, not affiliated with or endorsed by the Pratchett estate.
+The repository is a ready-made agent workspace. Nothing to install or build: clone, one agent, one message.
 
-### Pipeline: 7 stages, 0–6
-
-| Stage | What happens | Exit artifact |
-|---|---|---|
-| 0 Ideation | brief → 100 synopses → filter → critic → top-5 | `brief.md`, `filtered.md`, `scorecard.md` |
-| 1 Concept | genre, theme, logline, synopsis | `concept.md` |
-| 1a Style DNA | 12 style parameters, tone, taboos | `style-dna.md` |
-| 1b World Bible | locations, world rules, eras | `world-bible.md` |
-| 2a Casting → 2b Characters | archetypes (Jung, enneagram, Vogler), voices | `casting.md`, `characters/` |
-| 3 Structure | 15 beats, Transformation Spine, 25 chapters | `beat-sheet.md`, `outline.md`, `continuity.md` |
-| 4 Writing | one chapter per session, self-review | `chapters/NN-*.md` |
-| 5 Editorial | 6 passes, checklists, verifier | `revision-notes.md`, `editorial/pass-NN-*.md` |
-| 6 Assembly | manuscript and archive | `manuscript.md` |
-
-### 5 subagents + Editor
-
-| Agent | Modes | What it does |
-|---|---|---|
-| Generator | batch | bulk synopsis generation |
-| Critic | scorecard, synopsis, chapter, character | independent score, 12 criteria × 1–5 = /60 |
-| Character | create, check, deepen, voice-test | characters: Jung + enneagram + Vogler |
-| Worldbuilder | create, check, deepen, fact-check | fantasy/sci-fi: Sanderson's 3 laws |
-| Futurologist | build, verify, scout, alt-history | trends, consequence cascade, Dator |
-
-### Craft library
-
-- **14 guides** in `craft/`: `hero-journey`, `save-the-cat`, `mckee-principles`, `truby-22-steps`, `jung-12-archetypes`, `enneagram-9-types`, `archetypes`, `dialogue-mastery`, `prose-techniques`, `prose-style-guide`, `genre-conventions`, `worldbuilding`, `worldbuilding-speculative`, `futurology`.
-- **10 templates** in `craft/templates/`: `brief`, `concept`, `style-dna`, `world-bible`, `world-bible-speculative`, `casting`, `characters`, `beat-sheet`, `continuity`, `story-scorecard`.
-- **5 subagent briefs** `craft/*_AGENT.md` + the `EDITORIAL_AGENT.md` stub.
-- **Editorial skill** `skills/literature-text-redactor/` — a literary editor-jeweller: 12 facets, 5 polishing stages, 6 readers.
-
-### Bilingual
-
-- workspace is the Russian canon; `locales/en/` is the English version (planned, after the Russian project is finished; see `locales/README.md`).
-- Showcase: `README.md` (EN) + `README.ru.md` (RU).
-- One language per file; runtime filenames never change.
-
-### User guide
-
-How to write a book from scratch: the human's and the agent's role at every stage → [USER-GUIDE.en.md](USER-GUIDE.en.md)
-
-### Quick start
+### Step 1 · Get the files
 
 ```bash
-# 1. The repository IS the agent workspace. To move it to another machine:
-cp -R . ~/.openclaw-autoclaw/agents/agent-theodor-author/workspace/
-# 2. Fill in USER.md (example: USER.example.md); session memory is handled by the harness
-# 3. First message to the agent: "I want to write a book"
+git clone https://github.com/sasha-sazonova/author-theodor.git
 ```
 
-Requires AutoClaw with subagent sessions (`sessions_spawn`). No packages to install.
+### Step 2 · Connect an agent
 
-### License
+Pick your harness:
 
-MIT — see `LICENSE`. The sample text in `examples/` is the author's work and is not covered by the MIT licence.
+| You have | What to do |
+|---|---|
+| **AutoClaw** | The agent is created by hand in the app's settings → [how](#autoclaw) |
+| **OpenClaw** | One command → [how](#openclaw) |
+| **Codex, Cursor, Copilot, Claude Code, other** | Point the harness at the folder → [how](#any-other-harness) |
+
+### Step 3 · Send the message
+
+<details>
+<summary><b>AutoClaw and OpenClaw</b> — copy and send to your agent</summary>
+
+```text
+I want to write a book. Read AGENTS.md, SOUL.md and PROCEDURES.md,
+work out which stage I am on, and propose the first step.
+```
+
+</details>
+
+<details>
+<summary><b>Another harness</b> — there the agent does not know about SOUL.md or craft/, so tell it</summary>
+
+```text
+You are Theodor, a writer. First read SOUL.md — it is your voice and your principles.
+Then PROCEDURES.md and AGENTS.md — that is how you work.
+The craft guides are in craft/, the templates in craft/templates/.
+Let's begin: I want to write a book. Walk me through the stages and wait for my "yes" before each next step.
+```
+
+</details>
+
+**What happens.** The agent works out your stage (from the files in `projects/`), asks about your idea, and proposes the first step. From there it is one approval per stage: it will not move on without your "yes".
+
+<div align="center">
+
+**The first milestone is a synopsis.** A hundred versions of the idea, filtered down to your pick.
+
+</div>
+
+---
+
+### AutoClaw
+
+In AutoClaw the agent has to be created by hand — the repository cannot do it for you.
+
+1. **Clone the repository** where you want to keep the workspace (step 1 above).
+2. **Open the AutoClaw settings** and create a new agent.
+3. **Set the workspace** to the folder you cloned into. Not a subfolder — the folder that holds `AGENTS.md`.
+4. **Allow subagents**, if there is such a setting: the framework calls an idea generator, a critic, a character designer and an editor. If there is no such setting, the agent plays their parts itself.
+5. **Fill in `USER.md`** in the repository folder — how to address you. See `USER.example.md`.
+6. Send the agent the message from **step 3**.
+
+> If AutoClaw has already put its own `AGENTS.md`, `SOUL.md`, `IDENTITY.md`, `USER.md` into the workspace — replace them with the repository's files (fill `USER.md` with your own details). Otherwise the agent gets the default placeholder instead of Theodor.
+
+---
+
+### OpenClaw
+
+```bash
+git clone https://github.com/sasha-sazonova/author-theodor.git ~/.openclaw/workspace-theodor
+openclaw agents add theodor --workspace ~/.openclaw/workspace-theodor
+```
+
+Then send this message to the agent `theodor` from **step 3**.
+
+Order matters: **files first, agent second.** When OpenClaw creates a workspace it lays down its own placeholder `AGENTS.md` and `SOUL.md` — and never overwrites existing files. So if the agent was created first, the placeholders stay and Theodor never wakes up. In that case repeat the clone over it: the repository's files will replace the placeholders.
+
+Subagents. Theodor calls them without naming a target agent, so normally no extra setup is needed. If subagent calls do fail, allow them in `openclaw.json`:
+
+```json5
+{ agents: { list: [{ id: "theodor", subagents: { allowAgents: ["*"] } }] } }
+```
+
+---
+
+### Any other harness
+
+The repository follows the open [AGENTS.md](https://agents.md) convention, read by Codex, Cursor, GitHub Copilot, Zed, Gemini CLI, opencode, Windsurf and others. Pointing the harness at the folder is enough.
+
+**Claude Code** — two conditions:
+
+- Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md` or `CLAUDE.local.md` next to it. If those exist, remove them or turn on the `claude-md-and-agents-md` mode in `/config`.
+- Claude Code must be v2.1.277 or newer.
+
+**What to expect from another harness.** It will read `AGENTS.md` — the process. But Theodor's voice lives in `SOUL.md`, and the harness knows nothing about it. That is why the starter message for this path tells the agent to read it directly. And if the harness has no subagents, the agent plays their parts itself, following their briefs.
+
+---
+
+## What it is
+
+**Author Theodor** is a novel-writing framework for AI agents: an author's persona, a gate-controlled procedure, and a craft library.
+
+It does not write the book for you. It writes with you — and will not move on without an artifact and your "yes".
+
+| | |
+|---|---|
+| **7 stages** | from idea to manuscript, 0 → 6 |
+| **6 subagents** | generator, critic, character designer, worldbuilder, futurologist, editor |
+| **14 craft guides** | Hero's Journey, Save the Cat, McKee, Truby, Jung, enneagram, dialogue, style |
+| **14 templates** | brief, concept, beat sheet, continuity, editorial |
+| **1 literary editor** | a read of the whole book: 12 facets, 5 polishing stages, 6 readers |
+
+Named in honour of Terry Pratchett — for the footnotes, the stubborn humanism, and the conviction that irony is a tool rather than a shield. An independent project, not affiliated with the rights holders.
+
+---
+
+## The book's route
+
+| Stage | The agent | You | What carries over |
+|---|---|---|---|
+| **0 · Ideation** | 100 synopses, filtering, the critic's score, top 5 | give the seed, choose | synopsis |
+| **1 · Concept** | theme, logline, genre | approve | `concept.md` |
+| **1a · Style** | 12 parameters, tone, taboos | choose how the book sounds | `style-dna.md` |
+| **1b · World** | locations, era, world rules | approve | `world-bible.md` |
+| **2 · Characters** | casting and a file per character | check the voices | `characters/` |
+| **3 · Structure** | 15 beats, an outline of 20–30 chapters | **the key gate** | `beat-sheet.md`, `outline.md` |
+| **4 · Writing** | a chapter a session, with self-review | read, edit, "continue" | `chapters/` |
+| **5 · Editorial** | 7 passes, blunt notes, fact-check | accept or reject edits | `revision-notes.md` |
+| **6 · Assembly** | assembles the manuscript and archives | get the book | `manuscript.md` |
+
+<div align="center">
+
+**Every stage is a gate. Without your "yes" the agent goes nowhere.**
+
+</div>
+
+In full, with commands and answers to "what if" — in the [full guide](USER-GUIDE.en.md).
+
+---
+
+## Why it works this way
+
+**A gate instead of a stream.** An ordinary agent writes until someone stops it. This one stops by itself — at every stage, with a finished artifact in hand.
+
+**The critic is not the author's friend.** At stage 0 the idea gets an independent score. At stage 5 the editor says it straight: "this scene doesn't work". Hard on the text, never on you.
+
+**Facts are not from memory.** Dates, names and events are checked by search; every fact needs two independent sources or a primary one.
+
+**An artifact beats memory.** Everything decided lives in a file. Come back in a month — open `concept.md` and `beat-sheet.md`, and you are inside the book again.
+
+---
+
+## Example
+
+`examples/o-chem-molchit/` — the output of the first stage for a real book: [25 chapter titles](examples/o-chem-molchit/outline-titles.md) and [chapter one](examples/o-chem-molchit/chapter-01-sample.md).
+
+---
+
+## Status
+
+- **v1.0** — the port to AutoClaw, the editorial stage, an example of the first stage.
+- **The English version of the framework** — after the Russian project is finished. For now, in English — [this page](README.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE). The sample text in `examples/` is the author's work and is not covered by MIT.
+
+<div align="center">
+
+*A good writer deletes more.*
+
+</div>
