@@ -15,7 +15,7 @@ From an idea — to a manuscript you can defend.
 
 ## ⚡ Quick start
 
-**Already running AutoClaw, OpenClaw, or another harness? You are three steps from the first chapter.**
+**Already running AutoClaw, OpenClaw, or another harness? You are three steps from working with the agent.**
 
 The repository is a ready-made agent workspace. Nothing to install or build: clone, one agent, one message.
 
@@ -76,8 +76,8 @@ In AutoClaw the agent has to be created by hand — the repository cannot do it 
 1. **Clone the repository** where you want to keep the workspace (step 1 above).
 2. **Open the AutoClaw settings** and create a new agent.
 3. **Set the workspace** to the folder you cloned into. Not a subfolder — the folder that holds `AGENTS.md`.
-4. **Allow subagents**, if there is such a setting: the framework calls an idea generator, a critic, a character designer and an editor. If there is no such setting, the agent plays their parts itself.
-5. **Fill in `USER.md`** in the repository folder — how to address you. See `USER.example.md`.
+4. **Allow subagents**, if there is such a setting: the framework calls six subagents — an idea generator, a critic, a character designer, a worldbuilder, a futurologist and an editor. If there is no such setting, the agent plays their parts itself.
+5. **Copy `USER.example.md` to `USER.md`** in the repository folder and fill it in — how to address you. The repository ships no `USER.md`; it is your data.
 6. Send the agent the message from **step 3**.
 
 > If AutoClaw has already put its own `AGENTS.md`, `SOUL.md`, `IDENTITY.md` into the workspace — replace them with the repository's files, otherwise the agent gets the default placeholder instead of Theodor. Leave `USER.md` alone: the repository does not ship one, it is your data. If it is empty, fill it in from `USER.example.md`.
@@ -124,7 +124,9 @@ The repository follows the open [AGENTS.md](https://agents.md) convention, read 
 - Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md` or `CLAUDE.local.md` next to it. If those exist, remove them or turn on the `claude-md-and-agents-md` mode in `/config`.
 - Claude Code must be v2.1.277 or newer.
 
-**What to expect from another harness.** It will read `AGENTS.md` — the process. But Theodor's voice lives in `SOUL.md`, and the harness knows nothing about it. That is why the starter message for this path tells the agent to read it directly. And if the harness has no subagents, the agent plays their parts itself, following their briefs.
+**What to expect from another harness.** It will read `AGENTS.md` — the process. But Theodor's voice lives in `SOUL.md`, and the harness knows nothing about it. That is why the starter message for this path tells the agent to read it directly. If the harness has no subagents, the agent plays their parts itself, following their briefs.
+
+- The final literary polish (stage 5.8) is a separate **skill** in `skills/literature-text-redactor/`. A harness that does not load skills from the `skills/` folder will not see it; in that case ask the agent to read `skills/literature-text-redactor/SKILL.md` by hand.
 
 ---
 
@@ -150,15 +152,15 @@ Named in honour of Terry Pratchett — for the footnotes, the stubborn humanism,
 
 | Stage | The agent | You | What carries over |
 |---|---|---|---|
-| **0 · Ideation** | 100 synopses, filtering, the critic's score, top 5 | give the seed, choose | synopsis |
+| **0 · Ideation** | 100 synopses, filtering, the critic's score, top 5 | give the seed and the audience, choose | `brief.md`, the approved synopsis |
 | **1 · Concept** | theme, logline, genre | approve | `concept.md` |
 | **1a · Style** | 12 parameters, tone, taboos | choose how the book sounds | `style-dna.md` |
 | **1b · World** | locations, era, world rules | approve | `world-bible.md` |
-| **2 · Characters** | casting and a file per character | check the voices | `characters/` |
-| **3 · Structure** | 15 beats, an outline of 20–30 chapters | **the key gate** | `beat-sheet.md`, `outline.md` |
+| **2 · Characters** | casting and a file per character | check the voices | `casting.md`, `characters/` |
+| **3 · Structure** | 15 beats, an outline of 20–30 chapters | approve | `beat-sheet.md`, `outline.md`, `continuity.md` |
 | **4 · Writing** | a chapter a session, with self-review | read, edit, "continue" | `chapters/` |
-| **5 · Editorial** | 7 passes, blunt notes, fact-check | accept or reject edits | `revision-notes.md` |
-| **6 · Assembly** | assembles the manuscript and archives | get the book | `manuscript.md` |
+| **5 · Editorial** | 7 passes, blunt notes, fact-check (if the plot is tied to real facts) | accept or reject edits | `editorial/pass-NN-*.md`, `revision-notes.md` |
+| **6 · Assembly** | assembles the manuscript and archives | approve — and get the book | `manuscript.md` |
 
 <div align="center">
 
@@ -184,14 +186,14 @@ In full, with commands and answers to "what if" — in the [full guide](USER-GUI
 
 ## Example
 
-`examples/o-chem-molchit/` — the output of the first stage for a real book: [25 chapter titles](examples/o-chem-molchit/outline-titles.md) and [chapter one](examples/o-chem-molchit/chapter-01-sample.md).
+`examples/o-chem-molchit/` — fragments of a real book written with the framework: [a 25-chapter outline](examples/o-chem-molchit/outline-titles.md) — the output of stage 3, Structure, and [chapter one](examples/o-chem-molchit/chapter-01-sample.md) — the output of stage 4, Writing.
 
 ---
 
 ## Status
 
-- **v1.0** — the port to AutoClaw, the editorial stage, an example of the first stage.
-- **The English version of the framework** — after the Russian project is finished. For now, in English — [this page](README.md).
+- **v1.0** — the port to AutoClaw, the editorial stage, sample book artifacts.
+- **The English version of the framework** — after the Russian project is finished. Already in English: [this page](README.md) and the [full guide](USER-GUIDE.en.md). Still Russian only: the agent's voice (`SOUL.md`), procedures and craft (`PROCEDURES.md`, `craft/`).
 
 ## License
 
