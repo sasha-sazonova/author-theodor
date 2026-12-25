@@ -114,6 +114,10 @@ Named in honour of Terry Pratchett (1948–2015) — for the footnotes, the stub
 - Showcase: `README.md` (EN) + `README.ru.md` (RU).
 - One language per file; runtime filenames never change.
 
+### User guide
+
+How to write a book from scratch: the human's and the agent's role at every stage → [USER-GUIDE.en.md](USER-GUIDE.en.md)
+
 ### Quick start
 
 ```bash
