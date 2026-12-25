@@ -159,7 +159,7 @@ Named in honour of Terry Pratchett — for the footnotes, the stubborn humanism,
 | **2 · Characters** | casting and a file per character | check the voices | `casting.md`, `characters/` |
 | **3 · Structure** | 15 beats, an outline of 20–30 chapters | approve | `beat-sheet.md`, `outline.md`, `continuity.md` |
 | **4 · Writing** | a chapter a session, with self-review | read, edit, "continue" | `chapters/` |
-| **5 · Editorial** | 7 passes, blunt notes, fact-check (if the plot is tied to real facts) | accept or reject edits | `editorial/pass-NN-*.md`, `revision-notes.md` |
+| **5 · Editorial** | 7 passes, blunt notes, fact-check (if the plot is tied to real facts) — then a literary polish of the whole book | accept or reject edits | `editorial/pass-NN-*.md`, `revision-notes.md` |
 | **6 · Assembly** | assembles the manuscript and archives | approve — and get the book | `manuscript.md` |
 
 <div align="center">
