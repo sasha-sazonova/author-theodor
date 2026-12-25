@@ -21,6 +21,16 @@ sessions_spawn({
 })
 ```
 
+## Критик — Оценка главы (Этап 4/5, по запросу)
+
+```
+WS="${WS}"
+sessions_spawn({
+  "runtime": "subagent", "mode": "run", "runTimeoutSeconds": 300,
+  "task": "Прочитай ${WS}/craft/CRITIC_AGENT.md.\nРежим: chapter review (Оценка главы)\nГлава: ${WS}/projects/<book>/chapters/<NN>-*.md\nBeat sheet: ${WS}/projects/<book>/beat-sheet.md\nПерсонажи: ${WS}/projects/<book>/characters/\nОцени по 12 критериям (1–5, итого /60).\nСохрани: ${WS}/projects/<book>/reviews/review-ch-<NN>.md"
+})
+```
+
 ## Миростроитель (Этап 1b, фэнтези/sci-fi)
 ```
 WS="${WS}"

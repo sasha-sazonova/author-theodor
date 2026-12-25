@@ -12,8 +12,8 @@ What's inside:
 
 | What | How many | Why |
 |---|---:|---|
-| Work stages (gates) | 7 (0–6) | from idea to manuscript, each stage has an artifact file and your approval |
-| Specialist subagents | 5 + Editor | idea generator, critic, character designer, worldbuilder, futurologist, pass editor |
+| Work stages (gates) | 7 (0–6) + 4 sub-stages | from idea to manuscript, each stage has an artifact file and your approval |
+| Specialist subagents | 5 + Editor and researcher | idea generator, critic, character designer, worldbuilder, futurologist, pass editor |
 | Craft guides | 14 | Hero's Journey, Save the Cat, McKee, Truby, Jung, enneagram, dialogue, style, genre, world |
 | Templates | 14 | brief, concept, style, world, casting, characters, beat sheet, continuity, revision, etc. |
 | "Literary editor-jeweller" skill | 1 | final polish of the whole book: 12 facets, 5 polishing stages, 6 readers |
@@ -36,6 +36,8 @@ What's inside:
 ```
 projects/<book>/
 ├── brief.md          the seed of the idea + audience
+├── synopses/         synopsis batches (batch-01…), filtered.md after the filter
+├── scorecard.md      critic scores (winner only)
 ├── concept.md        concept: theme, logline, genre
 ├── style-dna.md      style: tone, references, taboos
 ├── world-bible.md    world and era
@@ -45,8 +47,10 @@ projects/<book>/
 ├── outline.md        table of contents: 20–30 chapters
 ├── continuity.md     what has already been said (facts, names, dates)
 ├── drift-log.md      where the book left the plan
+├── futures-analysis.md  (sci-fi) trend analysis from the futurologist
 ├── chapters/         chapters
-├── editorial/        editorial pass reports
+├── editorial/        pass-NN-*.md — pass reports; checks/NN-*.md — per-book checks
+├── reviews/          review-ch-NN.md — critic scores per chapter
 ├── revision-notes.md editorial ledger (stage 5 gate)
 └── manuscript.md     manuscript (stage 6)
 ```
@@ -64,10 +68,10 @@ At every stage there are three things: **what the agent does**, **what you do**,
 | | |
 |---|---|
 | **Agent** | Creates the project folder and `brief.md`. Runs the generator subagent: 100 short synopses (batches of 20). Shortlists ~20–30 that pass the 10-second test (protagonist? conflict? hook? audience?) → `filtered.md`. Calls the critic: a 100-point score for each → `scorecard.md`. Shows you the top 5. |
-| **Human** | Gives the seed (idea, theme, scene, emotion) and the audience; answers the brief questions. Reads the synopses and picks one — or mixes several. |
-| **Result → next** | An approved synopsis (1–2 paragraphs) — the basis of `concept.md`. |
+| **Human** | Fills in `brief.md`: the seed (idea, theme, scene, emotion) and the audience. Reads the synopses and picks one — or mixes several. |
+| **Result → next** | An approved synopsis — the basis of `concept.md`. |
 
-> No idea yet? Say "I've got nothing". The agent will ask questions about your seed and generate options anyway.
+> Generation does not start without a seed: `brief.md` needs at least one seed (idea, theme, scene or emotion).
 
 ### Stage 1 → 1a → 1b. Concept, style, world
 
@@ -129,21 +133,21 @@ At every stage there are three things: **what the agent does**, **what you do**,
 | **Human** | Reads the chapter. Edits or asks for a rewrite. Say "continue" — the agent moves to the next. Say "stop" — you work through what's wrong. |
 | **Result → next** | `chapters/NN-title.md` — a chapter; each new chapter appears only after your "yes". |
 
-> Chapters can be written out of order — the agent still checks against outline and continuity.
-
 ### Stage 5. Editorial — 7 passes, hard-nosed and by checklist
 
 Starts when all chapters are written. First — **5.0 Intake**: the agent creates `revision-notes.md` from the template, checks all chapters are there, and asks "shall we start the edit?".
 
 | # | Pass | What it looks for |
 |---|---|---|
-| 01 | Structural | scenes without a value shift, sagging pace, chapter off its beat, arc not moving |
-| 02 | Line | show, not tell; officialese; extra adverbs; clichés |
-| 03 | Consistency | names, dates, ages, geography, timeline; continuity and world-bible |
-| 04 | Dialogue | subtext, attribution, speech masks, a character's "forbidden words" |
-| 05 | Style | 12 parameters vs `style-dna.md`, rhythm, repetition, clichés |
+| 01 | Structural | chapters vs `beat-sheet.md` / `outline.md`, arc and pace |
+| 02 | Line | sentence-level: show, not tell, clichés, extra words |
+| 03 | Consistency | names, dates, ages, geography, timeline; `continuity.md`, `world-bible.md` |
+| 04 | Dialogue | subtext, attribution, character voices (`dialogue-mastery`, Voice Samples) |
+| 05 | Style | 12 parameters of `style-dna.md`, rhythm, repetition, clichés |
 | 06 | Theme | theme in every act, the ending answers the book's question |
 | 07 | Facts | dates, names, anachronisms, era realities, science, prices; every fact sourced |
+
+*The list comes from `craft/editorial/passes.md`. Checklist items are stubs: before the first pass the editor subagent refines them for your book (`projects/<book>/editorial/checks/NN-<slug>.md`).*
 
 | | |
 |---|---|
@@ -171,10 +175,14 @@ Starts when all chapters are written. First — **5.0 Intake**: the agent create
 | 1 | "Is this how we phrase the theme and logline?" | `concept.md` |
 | 1a | "Is this how your book sounds?" | `style-dna.md` |
 | 1b | "This world — OK?" | `world-bible.md` |
-| 2a/2b | "This cast? Voices distinguishable?" | `casting.md`, `characters/` |
+| 2a | "This cast?" | `casting.md` |
+| 2b | "Voices distinguishable?" | `characters/` |
 | 3 | "Structure: more edits or approve?" | `beat-sheet.md`, `outline.md` |
 | 4 | "Shall we continue to the next chapter?" | chapter |
-| 5 | "Close the pass? Start the next?" | `revision-notes.md` |
+| 5.0 | "Shall we start the edit?" | `revision-notes.md` (created, `status: in_progress`) |
+| 5.1–5.7 | "Close the pass? Start the next?" | `editorial/pass-NN-*.md`, `revision-notes.md` |
+| 5.8 | "Ready for the final polish?" | polish by the `literature-text-redactor` skill |
+| 5.9 | "Is the edit closed?" | `revision-notes.md` (`status: ready`) |
 | 6 | "Assemble the manuscript?" | `manuscript.md` |
 
 Without your "yes" the agent does not move to the next stage.
@@ -193,6 +201,7 @@ Without your "yes" the agent does not move to the next stage.
 | "Check chapter 7" | critic: 12 criteria, a score /60 |
 | "Let's start the edit" | stage 5: 5.0 Intake → 7 passes |
 | "Fact-check" | pass 07 by sources, 2 independent sources per fact |
+| "Polish the book with the literary editor" | `literature-text-redactor` skill: 12 facets, 5 polishing stages, 6 readers (after the passes) |
 | "Assemble the manuscript" | stage 6: `manuscript.md` |
 
 ---
@@ -217,4 +226,4 @@ Without your "yes" the agent does not move to the next stage.
 | "The character is mute" | ask to revise `characters/<name>.md` and Voice Samples |
 | "The editor is being harsh" | that's by design. Reject findings via accepted/rejected, don't ask to soften the tone |
 | "I don't know where we are" | ask: "what stage are we on?" — the agent will tell from the project files |
-| "I want a different title" | `outline.md` → chapter list; change it there |
+| "I want a different title" | book title — `brief.md` / `concept.md`; chapter titles — `outline.md` |

@@ -104,7 +104,7 @@ revision-notes.md (status: ready) → Этап 6: СБОРКА И АРХИВАЦ
 
 ### Этап 5: РЕДАКТУРА
 
-Под-гейты: 5.0 Intake → 5.1 Structural → 5.2 Line → 5.3 Consistency → 5.4 Dialogue → 5.5 Style → 5.6 Theme → 5.7 Fact-check → 5.9 Sign-off.
+Под-гейты: 5.0 Intake → 5.1 Structural → 5.2 Line → 5.3 Consistency → 5.4 Dialogue → 5.5 Style → 5.6 Theme → 5.7 Fact-check → 5.8 Final polish (навык literature-text-redactor) → 5.9 Sign-off.
 **5.0 Intake:** если `projects/<book>/revision-notes.md` нет — создать из `craft/templates/revision-notes-template.md`, заполнить раздел «Вход» (главы N из N по `outline.md`, self-review, `continuity.md`, `drift-log.md`, версия `style-dna.md`), поставить `status: in_progress`; спросить у пользователя «начинаем редактуру?».
 Список проходов и порядок — `craft/editorial/passes.md` (единственное место со списком; чеклисты — `craft/editorial/checks/NN-<slug>.md`).
 Артефакты: `projects/<book>/revision-notes.md` (гейт-леджер, `status: ready` = выход из этапа) + `projects/<book>/editorial/pass-NN-<slug>.md`.
