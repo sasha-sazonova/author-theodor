@@ -80,7 +80,7 @@ In AutoClaw the agent has to be created by hand — the repository cannot do it 
 5. **Fill in `USER.md`** in the repository folder — how to address you. See `USER.example.md`.
 6. Send the agent the message from **step 3**.
 
-> If AutoClaw has already put its own `AGENTS.md`, `SOUL.md`, `IDENTITY.md`, `USER.md` into the workspace — replace them with the repository's files (fill `USER.md` with your own details). Otherwise the agent gets the default placeholder instead of Theodor.
+> If AutoClaw has already put its own `AGENTS.md`, `SOUL.md`, `IDENTITY.md` into the workspace — replace them with the repository's files, otherwise the agent gets the default placeholder instead of Theodor. Leave `USER.md` alone: the repository does not ship one, it is your data. If it is empty, fill it in from `USER.example.md`.
 
 ---
 
@@ -93,7 +93,19 @@ openclaw agents add theodor --workspace ~/.openclaw/workspace-theodor
 
 Then send this message to the agent `theodor` from **step 3**.
 
-Order matters: **files first, agent second.** When OpenClaw creates a workspace it lays down its own placeholder `AGENTS.md` and `SOUL.md` — and never overwrites existing files. So if the agent was created first, the placeholders stay and Theodor never wakes up. In that case repeat the clone over it: the repository's files will replace the placeholders.
+Order matters: **files first, agent second.** When OpenClaw creates a workspace it lays down its own placeholder `AGENTS.md` and `SOUL.md` — and never overwrites existing files. So if the agent was created first, the placeholders stay and Theodor never wakes up.
+
+If that happened — the folder already exists and is not empty, so `git clone` will refuse to go there. Connect the repository on top instead:
+
+```bash
+cd ~/.openclaw/workspace-theodor
+git init -b main
+git remote add origin https://github.com/sasha-sazonova/author-theodor.git
+git fetch origin
+git checkout -f -B main origin/main
+```
+
+This replaces the placeholders with the framework's files. It leaves yours alone: `USER.md`, drafts in `projects/` and anything not in the repository stay as they were.
 
 Subagents. Theodor calls them without naming a target agent, so normally no extra setup is needed. If subagent calls do fail, allow them in `openclaw.json`:
 
