@@ -2,68 +2,68 @@
 
 # Author Theodor ✍️
 
-**A novel-writing framework for AI agents.**
-From an idea — to a manuscript you can defend.
+**Писательский фреймворк для AI-агентов.**
+От идеи — до рукописи, которую не стыдно защищать.
 
-[Quick start](#-quick-start) · [What it is](#what-it-is) · [The book's route](#the-books-route) · [Full guide](USER-GUIDE.en.md)
+[Быстрый старт](#-быстрый-старт) · [Что это](#что-это) · [Маршрут книги](#маршрут-книги) · [Полная инструкция](USER-GUIDE.md)
 
-**English** — **this file** · [Русский](README.ru.md)
+**Русский** — **этот репозиторий** · [English](https://github.com/sasha-sazonova/author-theodor-en)
 
 </div>
 
 ---
 
-## ⚡ Quick start
+## ⚡ Быстрый старт
 
-**Already running AutoClaw, OpenClaw, or another harness? You are three steps from working with the agent.**
+**У вас уже есть AutoClaw, OpenClaw или другой харнесс? Тогда вы в трёх шагах от начала работы с агентом.**
 
-The repository is a ready-made agent workspace. Nothing to install or build: clone, one agent, one message.
+Репозиторий — это готовый workspace агента. Его не нужно устанавливать или собирать: клонируете, один агент, одно сообщение.
 
-### Step 1 · Get the files
+### Шаг 1 · Получите файлы
 
 ```bash
 git clone https://github.com/sasha-sazonova/author-theodor.git
 ```
 
-### Step 2 · Connect an agent
+### Шаг 2 · Подключите агента
 
-Pick your harness:
+Выберите свой харнесс:
 
-| You have | What to do |
+| У вас | Что сделать |
 |---|---|
-| **AutoClaw** | The agent is created by hand in the app's settings → [how](#autoclaw) |
-| **OpenClaw** | One command → [how](#openclaw) |
-| **Codex, Cursor, Copilot, Claude Code, other** | Point the harness at the folder → [how](#any-other-harness) |
+| **AutoClaw** | Агент создаётся вручную в настройках приложения → [инструкция](#autoclaw) |
+| **OpenClaw** | Одна команда → [инструкция](#openclaw) |
+| **Codex, Cursor, Copilot, Claude Code, другой** | Указать харнессу на папку → [инструкция](#другой-харнесс) |
 
-### Step 3 · Send the message
+### Шаг 3 · Отправьте сообщение
 
 <details>
-<summary><b>AutoClaw and OpenClaw</b> — copy and send to your agent</summary>
+<summary><b>AutoClaw и OpenClaw</b> — скопируйте и отправьте агенту</summary>
 
 ```text
-I want to write a book. Read AGENTS.md, SOUL.md and PROCEDURES.md,
-work out which stage I am on, and propose the first step.
+Хочу написать книгу. Прочитай AGENTS.md, SOUL.md и PROCEDURES.md,
+определи текущий этап и предложи первый шаг.
 ```
 
 </details>
 
 <details>
-<summary><b>Another harness</b> — there the agent does not know about SOUL.md or craft/, so tell it</summary>
+<summary><b>Другой харнесс</b> — там агент не знает о SOUL.md и craft/, скажите ему об этом</summary>
 
 ```text
-You are Theodor, a writer. First read SOUL.md — it is your voice and your principles.
-Then PROCEDURES.md and AGENTS.md — that is how you work.
-The craft guides are in craft/, the templates in craft/templates/.
-Let's begin: I want to write a book. Walk me through the stages and wait for my "yes" before each next step.
+Ты — Теодор, писатель. Сначала прочитай SOUL.md — это твой голос и принципы.
+Затем PROCEDURES.md и AGENTS.md — так ты работаешь.
+Методики мастерства лежат в craft/, шаблоны — в craft/templates/.
+Начнём: я хочу написать книгу. Веди меня по этапам и жди моего «да» перед каждым следующим шагом.
 ```
 
 </details>
 
-**What happens.** The agent works out your stage (from the files in `projects/`), asks about your idea, and proposes the first step. From there it is one approval per stage: it will not move on without your "yes".
+**Что произойдёт.** Агент определит, на каком вы этапе (по файлам в `projects/`), задаст вопросы о вашей идее и предложит первый шаг. Дальше — по одному утверждению на этап: он не двинется дальше без вашего «да».
 
 <div align="center">
 
-**The first milestone is a synopsis.** A hundred versions of the idea, filtered down to your pick.
+**Первый рубеж — синопсис.** Сто вариантов идеи, отбор, ваш выбор.
 
 </div>
 
@@ -71,16 +71,16 @@ Let's begin: I want to write a book. Walk me through the stages and wait for my 
 
 ### AutoClaw
 
-In AutoClaw the agent has to be created by hand — the repository cannot do it for you.
+В AutoClaw агента нужно создать вручную — репозиторий сам за вас этого не сделает.
 
-1. **Clone the repository** where you want to keep the workspace (step 1 above).
-2. **Open the AutoClaw settings** and create a new agent.
-3. **Set the workspace** to the folder you cloned into. Not a subfolder — the folder that holds `AGENTS.md`.
-4. **Allow subagents**, if there is such a setting: the framework calls six subagents — an idea generator, a critic, a character designer, a worldbuilder, a futurologist and an editor. If there is no such setting, the agent plays their parts itself.
-5. **Copy `USER.example.md` to `USER.md`** in the repository folder and fill it in — how to address you. The repository ships no `USER.md`; it is your data.
-6. Send the agent the message from **step 3**.
+1. **Склонируйте репозиторий** туда, где хотите держать workspace (шаг 1 выше).
+2. **Откройте настройки AutoClaw** и создайте нового агента.
+3. **Укажите workspace** — папка, куда вы склонировали репозиторий. Не вложенная, а сама папка с `AGENTS.md` внутри.
+4. **Разрешите субагентов**, если настройка есть: фреймворк вызывает шесть субагентов — генератор идей, критик, персонажник, миростроитель, футуролог, редактор. Если такой настройки нет — агент выполнит их роли сам.
+5. **Скопируйте `USER.example.md` в `USER.md`** в папке репозитория и заполните — как к вам обращаться. Файла `USER.md` в репозитории нет, это ваши данные.
+6. Отправьте агенту сообщение из **шага 3**.
 
-> If AutoClaw has already put its own `AGENTS.md`, `SOUL.md`, `IDENTITY.md` into the workspace — replace them with the repository's files, otherwise the agent gets the default placeholder instead of Theodor. Leave `USER.md` alone: the repository does not ship one, it is your data. If it is empty, fill it in from `USER.example.md`.
+> Если AutoClaw уже создал в workspace свои `AGENTS.md`, `SOUL.md`, `IDENTITY.md` — замените их файлами из репозитория, иначе агент получит стандартную заглушку вместо Теодора. Файл `USER.md` не трогайте: его в репозитории нет, это ваши данные. Если он пустой — заполните по образцу `USER.example.md`.
 
 ---
 
@@ -91,11 +91,11 @@ git clone https://github.com/sasha-sazonova/author-theodor.git ~/.openclaw/works
 openclaw agents add theodor --workspace ~/.openclaw/workspace-theodor
 ```
 
-Then send this message to the agent `theodor` from **step 3**.
+Затем отправьте агенту `theodor` сообщение из **шага 3**.
 
-Order matters: **files first, agent second.** When OpenClaw creates a workspace it lays down its own placeholder `AGENTS.md` and `SOUL.md` — and never overwrites existing files. So if the agent was created first, the placeholders stay and Theodor never wakes up.
+Порядок имеет значение: **сначала файлы, потом агент.** OpenClaw при создании workspace раскладывает свои заглушки `AGENTS.md` и `SOUL.md` — и существующие файлы не перезаписывает. Поэтому если агент создан раньше, заглушки останутся, и Теодор не проснётся.
 
-If that happened — the folder already exists and is not empty, so `git clone` will refuse to go there. Connect the repository on top instead:
+Если так вышло — папка уже есть и она непустая, `git clone` в неё откажется заходить. Подключите репозиторий поверх:
 
 ```bash
 cd ~/.openclaw/workspace-theodor
@@ -105,9 +105,9 @@ git fetch origin
 git checkout -f -B main origin/main
 ```
 
-This replaces the placeholders with the framework's files. It leaves yours alone: `USER.md`, drafts in `projects/` and anything not in the repository stay as they were.
+Это заменит заглушки файлами фреймворка. Ваши не тронет: `USER.md`, черновики в `projects/` и всё, чего нет в репозитории, останется как было.
 
-Subagents. Theodor calls them without naming a target agent, so normally no extra setup is needed. If subagent calls do fail, allow them in `openclaw.json`:
+Субагенты. Теодор вызывает их без указания агента-цели, поэтому дополнительная настройка обычно не нужна. Если вызовы субагентов всё же не сработают, разрешите их в `openclaw.json`:
 
 ```json5
 { agents: { list: [{ id: "theodor", subagents: { allowAgents: ["*"] } }] } }
@@ -115,92 +115,94 @@ Subagents. Theodor calls them without naming a target agent, so normally no extr
 
 ---
 
-### Any other harness
+### Другой харнесс
 
-The repository follows the open [AGENTS.md](https://agents.md) convention, read by Codex, Cursor, GitHub Copilot, Zed, Gemini CLI, opencode, Windsurf and others. Pointing the harness at the folder is enough.
+Репозиторий следует открытому соглашению [AGENTS.md](https://agents.md) — его читают Codex, Cursor, GitHub Copilot, Zed, Gemini CLI, opencode, Windsurf и другие. Достаточно указать харнессу на папку.
 
-**Claude Code** — two conditions:
+**Claude Code** — два условия:
 
-- Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md` or `CLAUDE.local.md` next to it. If those exist, remove them or turn on the `claude-md-and-agents-md` mode in `/config`.
-- Claude Code must be v2.1.277 or newer.
+- Claude Code читает `AGENTS.md`, только если рядом нет `CLAUDE.md` или `CLAUDE.local.md`. Если они есть — удалите, либо включите режим `claude-md-and-agents-md` в `/config`.
+- Нужно Claude Code не старше v2.1.277.
 
-**What to expect from another harness.** It will read `AGENTS.md` — the process. But Theodor's voice lives in `SOUL.md`, and the harness knows nothing about it. That is why the starter message for this path tells the agent to read it directly. If the harness has no subagents, the agent plays their parts itself, following their briefs.
+**Чего ждать от чужого харнесса.** Он прочитает `AGENTS.md` — процесс. Но голос Теодора лежит в `SOUL.md`, а харнесс про него не знает. Поэтому стартовое сообщение для этого пути прямо велит прочитать его. Если харнесс не умеет субагентов — агент пройдёт их роли сам, по их инструкциям.
 
-- The final literary polish (stage 5.8) is a separate **skill** in `skills/literature-text-redactor/`. A harness that does not load skills from the `skills/` folder will not see it; in that case ask the agent to read `skills/literature-text-redactor/SKILL.md` by hand.
+- Финальная литературная вычитка (этап 5.8) — это отдельный **навык** в `skills/literature-text-redactor/`. Харнесс, который не подхватывает навыки из папки `skills/`, его не увидит; тогда попросите агента прочитать `skills/literature-text-redactor/SKILL.md` вручную.
 
 ---
 
-## What it is
+## Что это
 
-**Author Theodor** is a novel-writing framework for AI agents: an author's persona, a gate-controlled procedure, and a craft library.
+**Author Theodor** — писательский фреймворк для AI-агентов: личность автора, процедура с жёсткими гейтами и библиотека мастерства.
 
-It does not write the book for you. It writes with you — and will not move on without an artifact and your "yes".
+Он не пишет книгу за вас. Он пишет с вами — и не двигается дальше без артефакта и вашего «да».
 
 | | |
 |---|---|
-| **7 stages** | from idea to manuscript, 0 → 6 |
-| **6 subagents** | generator, critic, character designer, worldbuilder, futurologist, editor |
-| **14 craft guides** | Hero's Journey, Save the Cat, McKee, Truby, Jung, enneagram, dialogue, style |
-| **14 templates** | brief, concept, beat sheet, continuity, editorial |
-| **1 literary editor** | a read of the whole book: 12 facets, 5 polishing stages, 6 readers |
+| **7 этапов** | от идеи до рукописи, 0 → 6 |
+| **6 субагентов** | генератор, критик, персонажник, миростроитель, футуролог, редактор |
+| **14 методичек** | путь героя, Save the Cat, Макки, Труби, Юнг, эннеаграмма, диалог, стиль |
+| **14 шаблонов** | бриф, концепция, beat sheet, continuity, редактура |
+| **1 литературный редактор** | вычитка всей книги: 12 граней, 5 этапов огранки, 6 читателей |
 
-Named in honour of Terry Pratchett — for the footnotes, the stubborn humanism, and the conviction that irony is a tool rather than a shield. An independent project, not affiliated with the rights holders.
+> **Две редакции проекта.** Вы в русской. Английская — отдельным репозиторием: [author-theodor-en](https://github.com/sasha-sazonova/author-theodor-en).
+
+Назван в честь Терри Пратчетта — за сноски, упрямый гуманизм и уверенность, что ирония — инструмент, а не щит. Проект независимый и с правообладателями не связан.
 
 ---
 
-## The book's route
+## Маршрут книги
 
-| Stage | The agent | You | What carries over |
+| Этап | Что делает агент | Что делаете вы | Что переходит дальше |
 |---|---|---|---|
-| **0 · Ideation** | 100 synopses, filtering, the critic's score, top 5 | give the seed and the audience, choose | `brief.md`, the approved synopsis |
-| **1 · Concept** | theme, logline, genre | approve | `concept.md` |
-| **1a · Style** | 12 parameters, tone, taboos | choose how the book sounds | `style-dna.md` |
-| **1b · World** | locations, era, world rules | approve | `world-bible.md` |
-| **2 · Characters** | casting and a file per character | check the voices | `casting.md`, `characters/` |
-| **3 · Structure** | 15 beats, an outline of 20–30 chapters | approve | `beat-sheet.md`, `outline.md`, `continuity.md` |
-| **4 · Writing** | a chapter a session, with self-review | read, edit, "continue" | `chapters/` |
-| **5 · Editorial** | 7 passes, blunt notes, fact-check (if the plot is tied to real facts) — then a literary polish of the whole book | accept or reject edits | `editorial/pass-NN-*.md`, `revision-notes.md` |
-| **6 · Assembly** | assembles the manuscript and archives | approve — and get the book | `manuscript.md` |
+| **0 · Идеация** | 100 синопсисов, отбор, оценка критика, топ-5 | даёте зерно, аудиторию и выбираете | `brief.md`, утверждённый синопсис |
+| **1 · Концепция** | тема, логлайн, жанр | утверждаете | `concept.md` |
+| **1a · Стиль** | 12 параметров, тон, табу | выбираете, как звучит книга | `style-dna.md` |
+| **1b · Мир** | локации, эпоха, правила мира | утверждаете | `world-bible.md` |
+| **2 · Персонажи** | кастинг и проработка каждого | проверяете голоса | `casting.md`, `characters/` |
+| **3 · Структура** | 15 битов, оглавление на 20–30 глав | утверждаете | `beat-sheet.md`, `outline.md`, `continuity.md` |
+| **4 · Написание** | глава за сессию с self-review | читаете, правите, «продолжаем» | `chapters/` |
+| **5 · Редактура** | 7 проходов, жёсткие замечания, факт-чек (если сюжет привязан к реальным фактам) — затем литературная вычитка всей книги | принимаете или отклоняете правки | `editorial/pass-NN-*.md`, `revision-notes.md` |
+| **6 · Сборка** | собирает рукопись и архив | подтверждаете — и получаете книгу | `manuscript.md` |
 
 <div align="center">
 
-**Every stage is a gate. Without your "yes" the agent goes nowhere.**
+**Каждый этап — гейт. Без вашего «да» агент не идёт дальше.**
 
 </div>
 
-In full, with commands and answers to "what if" — in the [full guide](USER-GUIDE.en.md).
+Подробно, с командами и ответами на «что если» — в [полной инструкции](USER-GUIDE.md).
 
 ---
 
-## Why it works this way
+## Почему так
 
-**A gate instead of a stream.** An ordinary agent writes until someone stops it. This one stops by itself — at every stage, with a finished artifact in hand.
+**Гейт вместо потока.** Обычный агент пишет, пока его не остановят. Здесь он останавливается сам — на каждом этапе, с готовым артефактом.
 
-**The critic is not the author's friend.** At stage 0 the idea gets an independent score. At stage 5 the editor says it straight: "this scene doesn't work". Hard on the text, never on you.
+**Критик — не друг автора.** На этапе 0 идея проходит независимую оценку. На этапе 5 редактор говорит прямо: «эта сцена не работает». Жёстко к тексту, не к вам.
 
-**Facts are not from memory.** Dates, names and events are checked by search; every fact needs two independent sources or a primary one.
+**Факты — не из головы.** Даты, имена и события проверяются поиском; у каждого факта два независимых источника или первоисточник.
 
-**An artifact beats memory.** Everything decided lives in a file. Come back in a month — open `concept.md` and `beat-sheet.md`, and you are inside the book again.
-
----
-
-## Example
-
-`examples/o-chem-molchit/` — fragments of a real book written with the framework: [a 25-chapter outline](examples/o-chem-molchit/outline-titles.md) — the output of stage 3, Structure, and [chapter one](examples/o-chem-molchit/chapter-01-sample.md) — the output of stage 4, Writing.
+**Артефакт важнее памяти.** Всё, что решено, лежит в файле. Вернулись через месяц — открыли `concept.md` и `beat-sheet.md`, и вы в книге.
 
 ---
 
-## Status
+## Пример
 
-- **v1.0** — the port to AutoClaw, the editorial stage, sample book artifacts.
-- **The English version of the framework** — after the Russian project is finished. Already in English: [this page](README.md) and the [full guide](USER-GUIDE.en.md). Still Russian only: the agent's voice (`SOUL.md`), procedures and craft (`PROCEDURES.md`, `craft/`).
+`examples/o-chem-molchit/` — фрагменты реальной книги, написанной по фреймворку: [оглавление из 25 глав](examples/o-chem-molchit/outline-titles.md) — результат этапа 3 «Структура», и [первая глава](examples/o-chem-molchit/chapter-01-sample.md) — результат этапа 4 «Написание».
 
-## License
+---
 
-MIT — see [LICENSE](LICENSE). The sample text in `examples/` is the author's work and is not covered by MIT.
+## Статус
+
+- **v1.0** — перенос на AutoClaw, этап редактуры, пример артефактов книги.
+- **Английская редакция** — отдельный проект: [sasha-sazonova/author-theodor-en](https://github.com/sasha-sazonova/author-theodor-en). Это полное переводное издание фреймворка: та же инструкция агенту, голос Теодора, методики, шаблоны и навык редактора — на английском.
+
+## Лицензия
+
+MIT — см. [LICENSE](LICENSE). Текст примера в `examples/` — произведение автора, MIT на него не распространяется.
 
 <div align="center">
 
-*A good writer deletes more.*
+*Хороший писатель удаляет больше.*
 
 </div>

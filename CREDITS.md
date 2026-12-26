@@ -1,6 +1,6 @@
 # Credits
 
-## Lineage of ideas in `framework/craft/`
+## Lineage of ideas in `craft/`
 
 - Joseph Campbell, Christopher Vogler — hero's journey
 - Blake Snyder — Save the Cat (15 beats)
@@ -16,5 +16,5 @@ The files are original digests, not reproductions of the authors' texts.
 
 ## Editorial skill
 
-`framework/skills/literature-text-redactor/` — from `literature-text-redactor-v1.zip`
+`skills/literature-text-redactor/` — from `literature-text-redactor-v1.zip`
 (author: Sasha Sazonova).
